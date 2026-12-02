@@ -1,0 +1,2843 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSE SPEAKING MASTER 2028 | HKDSE Paper 4 菁英備考系統</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans, Noto Sans TC, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tone.js for subtle acoustic chimes -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Playfair Display', 'Noto Sans TC', 'serif'],
+            sans: ['Plus Jakarta Sans', 'Noto Sans TC', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#090B10',
+              900: '#0E121B',
+              850: '#131824',
+              800: '#192030',
+            },
+            champagne: {
+              50: '#FBF8EE',
+              100: '#F5EDD3',
+              200: '#EBD9A3',
+              300: '#DFC16E',
+              400: '#D4AF37',
+              500: '#B89225',
+              600: '#947219',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #090B10;
+      --bg-card: rgba(17, 21, 32, 0.78);
+      --border-hairline: rgba(212, 175, 55, 0.22);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --accent-gold: #D4AF37;
+    }
+
+    html:not(.dark) {
+      --bg-base: #F7F5F0;
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --border-hairline: rgba(180, 140, 40, 0.28);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --accent-gold: #A67C1E;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(212, 175, 55, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 85% 88%, rgba(79, 70, 229, 0.08) 0%, transparent 45%);
+      background-attachment: fixed;
+      transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.35);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html:not(.dark) .glass-card {
+      box-shadow: 0 10px 28px -8px rgba(15, 23, 42, 0.08);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F5EDD3 0%, #D4AF37 50%, #B89225 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    html:not(.dark) .gold-gradient-text {
+      background: linear-gradient(135deg, #8A6412 0%, #B89225 55%, #6D4E0C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.3); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, 0.55); }
+
+    /* 3D Flip Card */
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+
+    /* Audio Waveform Bars Animation */
+    @keyframes waveBounce {
+      0%, 100% { height: 6px; }
+      50% { height: 22px; }
+    }
+    .wave-active span:nth-child(1) { animation: waveBounce 0.7s infinite 0.0s; }
+    .wave-active span:nth-child(2) { animation: waveBounce 0.7s infinite 0.15s; }
+    .wave-active span:nth-child(3) { animation: waveBounce 0.7s infinite 0.3s; }
+    .wave-active span:nth-child(4) { animation: waveBounce 0.7s infinite 0.1s; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row selection:bg-champagne-400 selection:text-obsidian-950">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Left Navigation Sidebar -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-72 glass-card border-r border-t-0 border-b-0 border-l-0 transform -translate-x-full lg:translate-x-0 lg:static lg:flex-shrink-0 transition-transform duration-300 flex flex-col justify-between">
+    <div>
+      <!-- Brand Crest -->
+      <div class="p-6 border-b border-champagne-400/20 flex items-center justify-between">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-champagne-300 via-champagne-400 to-champagne-600 text-obsidian-950 flex items-center justify-center font-display font-extrabold text-xl shadow-lg shadow-champagne-400/20">
+            5**
+          </div>
+          <div>
+            <div class="font-display font-bold text-base tracking-wide gold-gradient-text">DSE SPEAKING</div>
+            <div class="text-[11px] font-mono tracking-widest uppercase opacity-75">Master 2028 • Paper 4</div>
+          </div>
+        </div>
+        <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl opacity-75 hover:opacity-100">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="p-3.5 space-y-1.5" id="sidebar-nav">
+        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-item w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-left text-sm font-semibold transition-all bg-champagne-400/15 text-champagne-300 border border-champagne-400/30">
+          <i class="fa-solid fa-compass w-5 text-center text-champagne-400"></i>
+          <div>
+            <div class="leading-tight">指揮中心 Dashboard</div>
+            <div class="text-[11px] opacity-65 font-normal">2028 倒數與能力雷達</div>
+          </div>
+        </button>
+
+        <button onclick="switchTab('qbank')" data-tab="qbank" class="nav-item w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-left text-sm font-medium opacity-80 hover:opacity-100 hover:bg-white/5 transition-all">
+          <i class="fa-solid fa-landmark w-5 text-center text-champagne-400"></i>
+          <div>
+            <div class="leading-tight">考評局大綱真題庫</div>
+            <div class="text-[11px] opacity-65 font-normal">HKEAA Question Bank</div>
+          </div>
+        </button>
+
+        <button onclick="switchTab('gi')" data-tab="gi" class="nav-item w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-left text-sm font-medium opacity-80 hover:opacity-100 hover:bg-white/5 transition-all">
+          <i class="fa-solid fa-users-viewfinder w-5 text-center text-champagne-400"></i>
+          <div>
+            <div class="leading-tight">小組討論全真模擬</div>
+            <div class="text-[11px] opacity-65 font-normal">Group Interaction 10+8</div>
+          </div>
+        </button>
+
+        <button onclick="switchTab('ir')" data-tab="ir" class="nav-item w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-left text-sm font-medium opacity-80 hover:opacity-100 hover:bg-white/5 transition-all">
+          <i class="fa-solid fa-microphone-lines w-5 text-center text-champagne-400"></i>
+          <div>
+            <div class="leading-tight">個人短講與論點實驗室</div>
+            <div class="text-[11px] opacity-65 font-normal">Individual Response 1-Min</div>
+          </div>
+        </button>
+
+        <button onclick="switchTab('grader')" data-tab="grader" class="nav-item w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-left text-sm font-medium opacity-80 hover:opacity-100 hover:bg-white/5 transition-all">
+          <i class="fa-solid fa-scale-balanced w-5 text-center text-champagne-400"></i>
+          <div>
+            <div class="leading-tight">考評局大綱 AI 評分</div>
+            <div class="text-[11px] opacity-65 font-normal">HKEAA Official Rubric</div>
+          </div>
+        </button>
+
+        <button onclick="switchTab('vocab')" data-tab="vocab" class="nav-item w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-left text-sm font-medium opacity-80 hover:opacity-100 hover:bg-white/5 transition-all">
+          <i class="fa-solid fa-gem w-5 text-center text-champagne-400"></i>
+          <div>
+            <div class="leading-tight">5** 高階詞庫與閃卡</div>
+            <div class="text-[11px] opacity-65 font-normal">Lexicon & Flashcards</div>
+          </div>
+        </button>
+
+        <button onclick="switchTab('skills')" data-tab="skills" class="nav-item w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-left text-sm font-medium opacity-80 hover:opacity-100 hover:bg-white/5 transition-all">
+          <i class="fa-solid fa-chess-queen w-5 text-center text-champagne-400"></i>
+          <div>
+            <div class="leading-tight">5** 應試心法與技巧</div>
+            <div class="text-[11px] opacity-65 font-normal">Examiner Masterclass</div>
+          </div>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Active Paper Mini-Card -->
+    <div class="p-4 border-t border-champagne-400/20">
+      <div class="rounded-2xl p-4 bg-champagne-400/10 border border-champagne-400/25 space-y-2">
+        <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-champagne-400">
+          <span>Active Paper</span>
+          <span>HKDSE P4</span>
+        </div>
+        <div id="sidebar-current-paper" class="text-xs font-bold line-clamp-2">
+          AI Tutors in Secondary Schools
+        </div>
+        <button onclick="switchTab('qbank')" class="w-full py-2 rounded-xl bg-champagne-400 text-obsidian-950 font-bold text-xs hover:bg-champagne-300 transition">
+          更換模擬考題 Switch Paper
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-30 hidden lg:hidden"></div>
+
+  <!-- Main Workspace Column -->
+  <div class="flex-1 flex flex-col min-w-0">
+
+    <!-- Sticky Luxury Top Bar -->
+    <header class="sticky top-0 z-20 glass-card border-t-0 border-l-0 border-r-0 px-4 sm:px-8 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button onclick="toggleSidebar()" class="lg:hidden p-2.5 rounded-xl border border-champagne-400/30 text-champagne-400 hover:bg-champagne-400/10">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="hidden sm:flex items-center gap-2 text-xs font-medium opacity-80">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>2028 屆文憑試考生專屬備戰空間</span>
+        </div>
+      </div>
+
+      <!-- Right Controls: Live Mini Countdown Pill + Target Badge + Theme Toggle + Settings -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Mini Countdown Pill -->
+        <button onclick="openSettingsModal()" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-champagne-400/15 border border-champagne-400/35 text-xs font-semibold hover:bg-champagne-400/25 transition" title="點擊自訂 2028 開考日期">
+          <i class="fa-regular fa-hourglass-half text-champagne-400"></i>
+          <span class="hidden md:inline opacity-80">2028 DSE Speaking 倒數</span>
+          <span id="topbar-days-pill" class="font-mono font-extrabold text-champagne-400 tabular-nums">--- 天</span>
+        </button>
+
+        <!-- Target Grade Badge -->
+        <button onclick="openSettingsModal()" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-bold hover:bg-indigo-500/25 transition">
+          <i class="fa-solid fa-crown text-[11px] text-champagne-400"></i>
+          <span>Aiming for <span id="topbar-target-grade">5**</span></span>
+        </button>
+
+        <!-- Theme Toggle (Obsidian Dark / Ivory Alabaster Light) -->
+        <button onclick="toggleTheme()" id="theme-toggle-btn" class="p-2.5 rounded-xl border border-champagne-400/25 hover:bg-champagne-400/10 transition text-champagne-400" title="切換深色黑曜石 / 象牙白日間模式">
+          <i class="fa-solid fa-sun"></i>
+        </button>
+
+        <!-- Settings Modal Trigger -->
+        <button onclick="openSettingsModal()" class="p-2.5 rounded-xl border border-champagne-400/25 hover:bg-champagne-400/10 transition text-champagne-400" title="系統設定與 API Key">
+          <i class="fa-solid fa-sliders"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-8">
+
+      <!-- =====================================================================
+           MODULE 1: EXECUTIVE DASHBOARD & 2028 COUNTDOWN CENTERPIECE
+      ====================================================================== -->
+      <section id="tab-dashboard" class="tab-panel space-y-6">
+
+        <!-- 2028 Flagship Countdown Hero Card -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+          <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-champagne-400/10 blur-3xl pointer-events-none"></div>
+
+          <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-8 relative z-10">
+            <!-- Left Title & Target Info -->
+            <div class="space-y-3 max-w-xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-champagne-400/15 border border-champagne-400/30 text-champagne-400 text-xs font-bold tracking-wide">
+                <i class="fa-solid fa-sparkles"></i> CLASS OF 2028 • HKDSE ENGLISH PAPER 4
+              </div>
+              <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                距離 <span class="gold-gradient-text">2028 DSE Speaking</span> 開考尚餘
+              </h1>
+              <p class="text-xs sm:text-sm opacity-75 leading-relaxed">
+                目標日期：<span id="hero-target-date-label" class="font-mono font-semibold text-champagne-400">2028年3月15日 09:00</span>（考評局 Paper 4 預計首日開考）• 每日堅持 15 分鐘開口訓練，穩奪 <span id="hero-target-grade-text" class="font-bold text-champagne-400">Level 5**</span>。
+              </p>
+              <div class="flex flex-wrap gap-3 pt-1">
+                <button onclick="switchTab('gi')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-champagne-400 to-champagne-500 text-obsidian-950 font-bold text-xs sm:text-sm shadow-lg shadow-champagne-400/20 hover:brightness-110 transition flex items-center gap-2">
+                  <i class="fa-solid fa-play"></i> 進入小組討論模擬 (10+8)
+                </button>
+                <button onclick="switchTab('ir')" class="px-5 py-2.5 rounded-xl border border-champagne-400/40 bg-champagne-400/10 hover:bg-champagne-400/20 font-bold text-xs sm:text-sm transition flex items-center gap-2">
+                  <i class="fa-solid fa-stopwatch"></i> 1 分鐘個人短講特訓
+                </button>
+                <button onclick="openSettingsModal()" class="px-4 py-2.5 rounded-xl border border-white/15 hover:border-champagne-400/40 text-xs font-semibold opacity-80 hover:opacity-100 transition">
+                  <i class="fa-regular fa-calendar-check mr-1"></i> 自訂 2028 目標
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Precision Digital Clock Blocks -->
+            <div class="grid grid-cols-4 gap-2.5 sm:gap-4 shrink-0">
+              <div class="rounded-2xl bg-black/30 dark:bg-black/45 border border-champagne-400/30 p-3.5 sm:p-5 text-center min-w-[74px] sm:min-w-[100px]">
+                <div id="cd-days" class="font-mono text-2xl sm:text-4xl font-extrabold gold-gradient-text tabular-nums">000</div>
+                <div class="text-[10px] sm:text-xs font-bold tracking-widest uppercase opacity-65 mt-1">DAYS 天</div>
+              </div>
+              <div class="rounded-2xl bg-black/30 dark:bg-black/45 border border-champagne-400/30 p-3.5 sm:p-5 text-center min-w-[74px] sm:min-w-[100px]">
+                <div id="cd-hours" class="font-mono text-2xl sm:text-4xl font-extrabold gold-gradient-text tabular-nums">00</div>
+                <div class="text-[10px] sm:text-xs font-bold tracking-widest uppercase opacity-65 mt-1">HRS 時</div>
+              </div>
+              <div class="rounded-2xl bg-black/30 dark:bg-black/45 border border-champagne-400/30 p-3.5 sm:p-5 text-center min-w-[74px] sm:min-w-[100px]">
+                <div id="cd-mins" class="font-mono text-2xl sm:text-4xl font-extrabold gold-gradient-text tabular-nums">00</div>
+                <div class="text-[10px] sm:text-xs font-bold tracking-widest uppercase opacity-65 mt-1">MIN 分</div>
+              </div>
+              <div class="rounded-2xl bg-black/30 dark:bg-black/45 border border-champagne-400/30 p-3.5 sm:p-5 text-center min-w-[74px] sm:min-w-[100px]">
+                <div id="cd-secs" class="font-mono text-2xl sm:text-4xl font-extrabold text-emerald-400 tabular-nums">00</div>
+                <div class="text-[10px] sm:text-xs font-bold tracking-widest uppercase opacity-65 mt-1">SEC 秒</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2028 Three-Phase Strategic Roadmap Bar -->
+          <div class="mt-8 pt-6 border-t border-champagne-400/20">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-champagne-400">
+                <i class="fa-solid fa-route mr-1.5"></i> 2028 屆三階段備考戰略路線圖 (Strategic Roadmap)
+              </span>
+              <span id="roadmap-status-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                當前階段：Phase I 詞彙與句型築基期
+              </span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div id="phase-card-1" class="p-3.5 rounded-2xl border border-champagne-400/40 bg-champagne-400/10">
+                <div class="flex items-center justify-between text-xs font-bold text-champagne-400">
+                  <span>PHASE I • 築基期</span>
+                  <span>2026 – 2027 Q2</span>
+                </div>
+                <div class="text-sm font-bold mt-1">詞彙與句型築基期</div>
+                <p class="text-[11px] opacity-75 mt-0.5">累積 6 大考評局主題高階搭配、掌握 PEEL 邏輯與地道發音語調。</p>
+              </div>
+              <div id="phase-card-2" class="p-3.5 rounded-2xl border border-white/10 bg-white/5">
+                <div class="flex items-center justify-between text-xs font-bold opacity-80">
+                  <span>PHASE II • 突破期</span>
+                  <span>2027 Q3 – Q4</span>
+                </div>
+                <div class="text-sm font-bold mt-1">題型與思辨突破期</div>
+                <p class="text-[11px] opacity-75 mt-0.5">精練 10 分鐘快速筆記拆題、多角度反駁及 1 分鐘抽象思辨題。</p>
+              </div>
+              <div id="phase-card-3" class="p-3.5 rounded-2xl border border-white/10 bg-white/5">
+                <div class="flex items-center justify-between text-xs font-bold opacity-80">
+                  <span>PHASE III • 衝刺期</span>
+                  <span>2028 Q1 考前</span>
+                </div>
+                <div class="text-sm font-bold mt-1">全真計時衝刺期</div>
+                <p class="text-[11px] opacity-75 mt-0.5">每週 2 次 10+8 全真模擬、對照考評局四大範疇修訂 5** 表达。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Executive KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider opacity-65">GI 小組模擬場次</span>
+              <span class="w-8 h-8 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center"><i class="fa-solid fa-users"></i></span>
+            </div>
+            <div id="kpi-gi-count" class="font-mono text-3xl font-extrabold tabular-nums">0</div>
+            <div class="text-[11px] opacity-60 mt-1">Completed 8-min simulations</div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider opacity-65">IR 個人短講次數</span>
+              <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-microphone"></i></span>
+            </div>
+            <div id="kpi-ir-count" class="font-mono text-3xl font-extrabold tabular-nums">0</div>
+            <div class="text-[11px] opacity-60 mt-1">1-minute timed recordings</div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider opacity-65">5** 專屬詞庫收藏</span>
+              <span class="w-8 h-8 rounded-xl bg-champagne-400/15 text-champagne-400 flex items-center justify-center"><i class="fa-solid fa-gem"></i></span>
+            </div>
+            <div id="kpi-vocab-count" class="font-mono text-3xl font-extrabold tabular-nums">0</div>
+            <div class="text-[11px] opacity-60 mt-1">Idioms & functional collocations</div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider opacity-65">考評局大綱預測等級</span>
+              <span class="w-8 h-8 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center"><i class="fa-solid fa-award"></i></span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span id="kpi-predicted-level" class="font-display text-3xl font-extrabold gold-gradient-text">Level 5</span>
+              <span id="kpi-total-marks" class="font-mono text-xs opacity-70 tabular-nums">(20.0/28)</span>
+            </div>
+            <div class="text-[11px] opacity-60 mt-1">Based on 4 HKEAA domains</div>
+          </div>
+        </div>
+
+        <!-- Radar Chart + Daily 5** Expression + Practice Log -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Custom SVG 4-Domain Competency Radar Chart -->
+          <div class="lg:col-span-7 glass-card rounded-3xl p-6 flex flex-col justify-between">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-lg font-bold">考評局四大範疇能力雷達 (HKEAA 4-Domain Radar)</h3>
+                <p class="text-xs opacity-65">每項滿分 7 分，總分 28 分對照 HKDSE 等級標準</p>
+              </div>
+              <button onclick="switchTab('grader')" class="text-xs font-bold text-champagne-400 hover:underline">
+                前往 AI 評分系統 <i class="fa-solid fa-arrow-right ml-1"></i>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 items-center gap-6">
+              <!-- SVG Radar -->
+              <div class="flex items-center justify-center">
+                <svg id="hkeaa-radar-svg" viewBox="0 0 280 280" class="w-64 h-64 overflow-visible">
+                  <!-- Concentric Web Polygons (Levels 2, 4, 6, 7) -->
+                  <polygon points="140,108 172,140 140,172 108,140" fill="none" stroke="rgba(212,175,55,0.18)" stroke-width="1" />
+                  <polygon points="140,76 204,140 140,204 76,140" fill="none" stroke="rgba(212,175,55,0.22)" stroke-width="1" />
+                  <polygon points="140,44 236,140 140,236 44,140" fill="none" stroke="rgba(212,175,55,0.25)" stroke-width="1" />
+                  <polygon points="140,28 252,140 140,252 28,140" fill="none" stroke="rgba(212,175,55,0.4)" stroke-width="1.2" stroke-dasharray="3 3" />
+                  <!-- Axes -->
+                  <line x1="140" y1="28" x2="140" y2="252" stroke="rgba(212,175,55,0.2)" stroke-width="1" />
+                  <line x1="28" y1="140" x2="252" y2="140" stroke="rgba(212,175,55,0.2)" stroke-width="1" />
+                  <!-- Dynamic User Score Polygon -->
+                  <polygon id="radar-user-polygon" points="140,60 212,140 140,212 68,140" fill="rgba(212, 175, 55, 0.25)" stroke="#D4AF37" stroke-width="2.5" />
+                  <!-- Vertex Dots -->
+                  <circle id="radar-dot-0" cx="140" cy="60" r="4.5" fill="#D4AF37" />
+                  <circle id="radar-dot-1" cx="212" cy="140" r="4.5" fill="#D4AF37" />
+                  <circle id="radar-dot-2" cx="140" cy="212" r="4.5" fill="#D4AF37" />
+                  <circle id="radar-dot-3" cx="68" cy="140" r="4.5" fill="#D4AF37" />
+                  <!-- Axis Labels -->
+                  <text x="140" y="14" text-anchor="middle" fill="currentColor" class="text-[10px] font-bold">Pronunciation (發音)</text>
+                  <text x="260" y="144" text-anchor="start" fill="currentColor" class="text-[10px] font-bold">Comm. (溝通)</text>
+                  <text x="140" y="272" text-anchor="middle" fill="currentColor" class="text-[10px] font-bold">Vocab (詞彙句式)</text>
+                  <text x="20" y="144" text-anchor="end" fill="currentColor" class="text-[10px] font-bold">Ideas (意念)</text>
+                </svg>
+              </div>
+
+              <!-- 4 Numeric Bars -->
+              <div class="space-y-3.5">
+                <div>
+                  <div class="flex justify-between text-xs font-semibold mb-1">
+                    <span>1. Pronunciation & Delivery</span>
+                    <span id="bar-val-0" class="font-mono text-champagne-400 tabular-nums">5.0 / 7</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                    <div id="bar-fill-0" class="h-full bg-champagne-400 rounded-full transition-all duration-500" style="width: 71%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-semibold mb-1">
+                    <span>2. Communication Strategies</span>
+                    <span id="bar-val-1" class="font-mono text-emerald-400 tabular-nums">5.0 / 7</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                    <div id="bar-fill-1" class="h-full bg-emerald-400 rounded-full transition-all duration-500" style="width: 71%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-semibold mb-1">
+                    <span>3. Vocabulary & Patterns</span>
+                    <span id="bar-val-2" class="font-mono text-indigo-400 tabular-nums">4.8 / 7</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                    <div id="bar-fill-2" class="h-full bg-indigo-400 rounded-full transition-all duration-500" style="width: 68%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-semibold mb-1">
+                    <span>4. Ideas & Organization</span>
+                    <span id="bar-val-3" class="font-mono text-purple-400 tabular-nums">5.2 / 7</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                    <div id="bar-fill-3" class="h-full bg-purple-400 rounded-full transition-all duration-500" style="width: 74%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Daily 5** Expression + Recent Log -->
+          <div class="lg:col-span-5 space-y-6">
+            <!-- Daily 5** Golden Expression -->
+            <div class="glass-card rounded-3xl p-6 space-y-3 border-champagne-400/35">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-champagne-400">
+                  <i class="fa-solid fa-feather-pointed mr-1.5"></i> 今日 5** 點睛句型
+                </span>
+                <button onclick="speakText(document.getElementById('daily-quote-en').textContent)" class="px-2.5 py-1 rounded-lg bg-champagne-400/15 text-champagne-400 text-xs font-bold hover:bg-champagne-400/25 transition">
+                  <i class="fa-solid fa-volume-high mr-1"></i> 聆聽示範
+                </button>
+              </div>
+              <p id="daily-quote-en" class="font-display italic text-base sm:text-lg font-semibold leading-snug">
+                “Building on that insightful observation, I’d argue that striking a pragmatic balance is far more sustainable than an outright ban.”
+              </p>
+              <p class="text-xs opacity-70">
+                順着剛才極具洞見的觀察，我認為取得務實的平衡遠比一刀切禁止更具可持續性。（適用於附和並昇華組員觀點）
+              </p>
+            </div>
+
+            <!-- Practice Log -->
+            <div class="glass-card rounded-3xl p-6 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold uppercase tracking-wider opacity-85">近期實戰記錄 Practice Log</h3>
+                <button onclick="clearHistory()" class="text-xs opacity-50 hover:opacity-100 hover:text-rose-400">清除記錄</button>
+              </div>
+              <div id="dashboard-history-list" class="space-y-2.5 max-h-48 overflow-y-auto pr-1">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           MODULE 2: HKEAA SYLLABUS QUESTION BANK (考評局大綱真題庫)
+      ====================================================================== -->
+      <section id="tab-qbank" class="tab-panel hidden space-y-6">
+        <div class="glass-card rounded-3xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h2 class="font-display text-2xl font-extrabold">考評局大綱真題庫 <span class="text-base font-sans font-normal opacity-70">HKEAA Question Bank</span></h2>
+            <p class="text-xs sm:text-sm opacity-75 mt-1">涵蓋 6 大考評局核心主題，每套附背景閱讀材料、Part A 三個討論要點及 Part B 四級難度短講題。</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <select id="qbank-ai-theme" class="px-3.5 py-2.5 rounded-xl bg-black/30 border border-champagne-400/30 text-xs font-semibold focus:outline-none">
+              <option value="Technology & AI">主題：Technology & AI</option>
+              <option value="Youth & Education">主題：Youth & Education</option>
+              <option value="Social Issues">主題：Social Issues</option>
+              <option value="Environment & Sustainability">主題：Environment & Sustainability</option>
+              <option value="Culture & Hong Kong Heritage">主題：Culture & HK Heritage</option>
+              <option value="Future Workplace">主題：Future Workplace</option>
+            </select>
+            <button id="btn-ai-new-paper" onclick="generateNewPaper()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-champagne-400 to-champagne-500 text-obsidian-950 font-bold text-xs shadow hover:brightness-110 transition flex items-center gap-2">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> AI 考評局風格出題器
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter & Search Bar -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2" id="qbank-theme-pills">
+            <button onclick="filterPaperTheme('All')" data-theme="All" class="paper-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-champagne-400 text-obsidian-950">全部試卷 (10+)</button>
+            <button onclick="filterPaperTheme('Technology & AI')" data-theme="Technology & AI" class="paper-pill px-3.5 py-2 rounded-xl text-xs font-semibold glass-card opacity-80 hover:opacity-100">Technology & AI</button>
+            <button onclick="filterPaperTheme('Youth & Education')" data-theme="Youth & Education" class="paper-pill px-3.5 py-2 rounded-xl text-xs font-semibold glass-card opacity-80 hover:opacity-100">Youth & Education</button>
+            <button onclick="filterPaperTheme('Social Issues')" data-theme="Social Issues" class="paper-pill px-3.5 py-2 rounded-xl text-xs font-semibold glass-card opacity-80 hover:opacity-100">Social Issues</button>
+            <button onclick="filterPaperTheme('Environment & Sustainability')" data-theme="Environment & Sustainability" class="paper-pill px-3.5 py-2 rounded-xl text-xs font-semibold glass-card opacity-80 hover:opacity-100">Environment</button>
+            <button onclick="filterPaperTheme('Culture & Hong Kong Heritage')" data-theme="Culture & Hong Kong Heritage" class="paper-pill px-3.5 py-2 rounded-xl text-xs font-semibold glass-card opacity-80 hover:opacity-100">HK Heritage</button>
+            <button onclick="filterPaperTheme('Future Workplace')" data-theme="Future Workplace" class="paper-pill px-3.5 py-2 rounded-xl text-xs font-semibold glass-card opacity-80 hover:opacity-100">Future Workplace</button>
+          </div>
+
+          <div class="relative w-full md:w-64">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-xs opacity-50"></i>
+            <input id="qbank-search" oninput="renderPaperGrid()" type="text" placeholder="搜尋關鍵字..." class="w-full pl-9 pr-3.5 py-2 rounded-xl glass-card text-xs focus:outline-none focus:border-champagne-400">
+          </div>
+        </div>
+
+        <!-- Question Papers Grid -->
+        <div id="qbank-cards-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           MODULE 3: GROUP INTERACTION (10+8 STUDIO) (小組討論全真模擬)
+      ====================================================================== -->
+      <section id="tab-gi" class="tab-panel hidden space-y-6">
+        <!-- Header & Stage Switcher -->
+        <div class="glass-card rounded-3xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-champagne-400/20 text-champagne-400 font-mono text-xs font-bold">PART A • 10+8 STUDIO</span>
+              <h2 class="text-xl font-extrabold">小組討論全真模擬室</h2>
+            </div>
+            <p id="gi-header-topic" class="text-xs sm:text-sm opacity-75 mt-1">當前試卷：AI Tutors in Secondary Schools</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-gi-stage-prep" onclick="switchGIStage('prep')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-champagne-400 text-obsidian-950 transition">
+              Stage 1: 10分鐘備試筆記卡
+            </button>
+            <button id="btn-gi-stage-discuss" onclick="switchGIStage('discuss')" class="px-4 py-2.5 rounded-xl text-xs font-bold border border-champagne-400/30 opacity-80 hover:opacity-100 transition">
+              Stage 2: 8分鐘四人小組討論
+            </button>
+          </div>
+        </div>
+
+        <!-- STAGE 1: 10-MINUTE PREPARATION ROOM -->
+        <div id="gi-stage-prep" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: 10:00 Precision Timer + Exam Paper -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="glass-card rounded-3xl p-6 text-center space-y-4">
+              <div class="flex items-center justify-between text-xs font-mono uppercase opacity-70">
+                <span>Preparation Clock</span>
+                <span>HKEAA Standard: 10:00</span>
+              </div>
+              <div id="gi-prep-clock" class="font-mono text-5xl font-extrabold gold-gradient-text tabular-nums py-2">
+                10:00
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <button id="btn-prep-toggle" onclick="togglePrepClock()" class="py-2.5 rounded-xl bg-champagne-400 text-obsidian-950 font-bold text-xs hover:brightness-110 transition">
+                  <i class="fa-solid fa-play mr-1"></i> 開始計時
+                </button>
+                <button onclick="resetPrepClock()" class="py-2.5 rounded-xl border border-white/15 hover:bg-white/5 font-bold text-xs transition">
+                  <i class="fa-solid fa-rotate-left mr-1"></i> 重置
+                </button>
+                <button onclick="switchGIStage('discuss')" class="py-2.5 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 font-bold text-xs hover:bg-emerald-500/30 transition">
+                  直接開考 <i class="fa-solid fa-arrow-right ml-1"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Official Exam Paper Stimulus -->
+            <div class="glass-card rounded-3xl p-6 space-y-4">
+              <div class="flex items-center justify-between border-b border-champagne-400/20 pb-2.5">
+                <span class="text-xs font-mono font-bold uppercase text-champagne-400">HKDSE Paper 4 Exam Paper</span>
+                <span id="gi-paper-theme-tag" class="text-xs opacity-70">Technology & AI</span>
+              </div>
+              <div id="gi-paper-stimulus" class="text-xs sm:text-sm leading-relaxed opacity-90 p-3.5 rounded-2xl bg-black/25 border border-white/10"></div>
+              <div>
+                <div class="text-xs font-bold uppercase text-champagne-400 mb-2">Discussion Points (You may wish to consider):</div>
+                <ul id="gi-paper-bullets" class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm opacity-90"></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: HKEAA Official Digital Note Card -->
+          <div class="lg:col-span-7 glass-card rounded-3xl p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-champagne-400/20 pb-3">
+              <div>
+                <h3 class="text-base font-bold">考評局官方電子筆記卡 (HKEAA Official Note Card)</h3>
+                <p class="text-xs opacity-65">切忌寫完整講稿！只寫關鍵詞與例子，進入 Stage 2 時將自動同步至桌面參考。</p>
+              </div>
+              <button id="btn-ai-notecard" onclick="generateAINoteCard()" class="px-3.5 py-2 rounded-xl bg-champagne-400/15 text-champagne-400 border border-champagne-400/35 text-xs font-bold hover:bg-champagne-400/25 transition flex items-center gap-1.5 shrink-0">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> AI 10分鐘腦暴大綱
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-champagne-400 uppercase mb-1">1. Opening Stance & Definition (開場合作破冰)</label>
+                <textarea id="nc-stance" rows="2" placeholder="e.g., Greet peers -> Frame HK context -> Invite discussion on Point 1..." class="w-full rounded-xl bg-black/25 border border-white/15 p-3 text-xs sm:text-sm focus:outline-none focus:border-champagne-400"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold opacity-85 uppercase mb-1">2. Core Point 1 + Elaboration</label>
+                <textarea id="nc-p1" rows="3" placeholder="• Main point:&#10;• HK Example:&#10;• Impact:" class="w-full rounded-xl bg-black/25 border border-white/15 p-3 text-xs sm:text-sm focus:outline-none focus:border-champagne-400"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold opacity-85 uppercase mb-1">3. Core Point 2 + Counter-angle</label>
+                <textarea id="nc-p2" rows="3" placeholder="• Concern / Limitation:&#10;• Stakeholder view:" class="w-full rounded-xl bg-black/25 border border-white/15 p-3 text-xs sm:text-sm focus:outline-none focus:border-champagne-400"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold opacity-85 uppercase mb-1">4. Core Point 3 / Practical Consensus</label>
+                <textarea id="nc-p3" rows="3" placeholder="• Feasible solution:&#10;• Group consensus takeaway:" class="w-full rounded-xl bg-black/25 border border-white/15 p-3 text-xs sm:text-sm focus:outline-none focus:border-champagne-400"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-emerald-400 uppercase mb-1">5. Key 5** Lexicon & Idioms</label>
+                <textarea id="nc-lexicon" rows="3" placeholder="e.g., double-edged sword, foster critical thinking, strike a pragmatic balance..." class="w-full rounded-xl bg-black/25 border border-white/15 p-3 text-xs sm:text-sm focus:outline-none focus:border-emerald-400"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STAGE 2: 8-MINUTE DISCUSSION ROOM -->
+        <div id="gi-stage-discuss" class="hidden space-y-5">
+          <!-- Top Control Bar -->
+          <div class="glass-card rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="px-4 py-2 rounded-xl bg-black/40 border border-champagne-400/35 text-center">
+                <div class="text-[10px] font-mono uppercase opacity-65">8-Min Exam Clock</div>
+                <div id="gi-discuss-clock" class="font-mono text-2xl font-extrabold text-emerald-400 tabular-nums">08:00</div>
+              </div>
+              <button id="btn-discuss-toggle" onclick="toggleDiscussClock()" class="px-3.5 py-2.5 rounded-xl border border-white/15 hover:bg-white/10 text-xs font-bold transition">
+                <i class="fa-solid fa-pause mr-1"></i> 暫停
+              </button>
+              <button id="btn-ai-peer-turn" onclick="triggerAIPeerResponse()" class="px-3.5 py-2.5 rounded-xl bg-champagne-400/15 text-champagne-400 border border-champagne-400/35 text-xs font-bold hover:bg-champagne-400/25 transition">
+                <i class="fa-solid fa-forward-step mr-1"></i> 讓 AI 組員發言
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-white/15 text-xs cursor-pointer">
+                <input id="gi-tts-enabled" type="checkbox" checked class="accent-champagne-400">
+                <span><i class="fa-solid fa-volume-high text-champagne-400 mr-1"></i> 真人語音朗讀</span>
+              </label>
+              <button onclick="toggleGIFormulaDrawer()" class="px-3.5 py-2 rounded-xl bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 text-xs font-bold hover:bg-indigo-500/30 transition">
+                <i class="fa-solid fa-wand-sparkles mr-1"></i> 5** 互動句型抽屜
+              </button>
+              <button onclick="submitGIToGrader()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-champagne-400 to-champagne-500 text-obsidian-950 text-xs font-extrabold shadow hover:brightness-110 transition">
+                <i class="fa-solid fa-gavel mr-1"></i> 送交考評局大綱評分
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Interaction Strategy Badges Tracker -->
+          <div class="glass-card rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs font-bold text-champagne-400">
+              <i class="fa-solid fa-medal mr-1.5"></i> 溝通策略即時偵測 (Communication Strategy Tracker)：
+            </div>
+            <div class="flex flex-wrap gap-2 text-[11px]" id="strategy-badges-bar">
+              <span id="badge-build" class="px-2.5 py-1 rounded-full border border-white/15 opacity-50"><i class="fa-solid fa-link mr-1"></i> 附和延伸組員</span>
+              <span id="badge-jason" class="px-2.5 py-1 rounded-full border border-white/15 opacity-50"><i class="fa-solid fa-hand-holding-heart mr-1"></i> 邀請沉默組員 Jason (+5**)</span>
+              <span id="badge-contrast" class="px-2.5 py-1 rounded-full border border-white/15 opacity-50"><i class="fa-solid fa-scale-unbalanced mr-1"></i> 禮貌多角度反駁</span>
+              <span id="badge-summary" class="px-2.5 py-1 rounded-full border border-white/15 opacity-50"><i class="fa-solid fa-flag-checkered mr-1"></i> 階段總結/推動進度</span>
+            </div>
+          </div>
+
+          <!-- Collapsible 5** Functional Phrases Drawer -->
+          <div id="gi-formula-drawer" class="hidden glass-card rounded-2xl p-4 border-champagne-400/40 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-champagne-400 uppercase">點擊任意 5** 互動句型直接插入發言框：</span>
+              <button onclick="toggleGIFormulaDrawer()" class="text-xs opacity-60 hover:opacity-100">收起</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-black/25 space-y-1.5">
+                <div class="font-bold text-champagne-400">附和並延伸 Building</div>
+                <button onclick="insertGIPhrase('Building on Chloe’s insightful point, I’d like to add that...')" class="block text-left opacity-85 hover:opacity-100 hover:text-champagne-300">• "Building on Chloe’s insightful point, I’d like to add..."</button>
+                <button onclick="insertGIPhrase('That resonates strongly with me, especially when we consider...')" class="block text-left opacity-85 hover:opacity-100 hover:text-champagne-300">• "That resonates strongly with me, especially when..."</button>
+              </div>
+              <div class="p-3 rounded-xl bg-black/25 space-y-1.5">
+                <div class="font-bold text-rose-400">禮貌反駁 Contrasting</div>
+                <button onclick="insertGIPhrase('I see where Marcus is coming from; however, from another angle...')" class="block text-left opacity-85 hover:opacity-100 hover:text-rose-300">• "I see where Marcus is coming from; however..."</button>
+                <button onclick="insertGIPhrase('While that’s a valid concern, we shouldn’t overlook...')" class="block text-left opacity-85 hover:opacity-100 hover:text-rose-300">• "While that’s a valid concern, we shouldn’t overlook..."</button>
+              </div>
+              <div class="p-3 rounded-xl bg-black/25 space-y-1.5">
+                <div class="font-bold text-emerald-400">邀請沉默組員 Rescuing Jason</div>
+                <button onclick="insertGIPhrase('Jason, you’ve been quite quiet so far—what’s your take on this?')" class="block text-left opacity-85 hover:opacity-100 hover:text-emerald-300">• "Jason, you’ve been quite quiet—what’s your take?"</button>
+                <button onclick="insertGIPhrase('Before we move on, Jason, would you like to weigh in?')" class="block text-left opacity-85 hover:opacity-100 hover:text-emerald-300">• "Before we move on, Jason, would you like to weigh in?"</button>
+              </div>
+              <div class="p-3 rounded-xl bg-black/25 space-y-1.5">
+                <div class="font-bold text-indigo-400">過渡與總結 Summarizing</div>
+                <button onclick="insertGIPhrase('Since time is ticking, shall we move on to the next bullet point?')" class="block text-left opacity-85 hover:opacity-100 hover:text-indigo-300">• "Since time is ticking, shall we move on to..."</button>
+                <button onclick="insertGIPhrase('To wrap up our fruitful discussion, we all seem to agree that...')" class="block text-left opacity-85 hover:opacity-100 hover:text-indigo-300">• "To wrap up our fruitful discussion, we agree that..."</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Candidates Table -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <!-- Chloe Chan -->
+            <div id="avatar-chloe" class="glass-card rounded-2xl p-4 border-white/15 transition-all">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-10 h-10 rounded-full bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 flex items-center justify-center font-bold">A</div>
+                  <div>
+                    <div class="text-xs sm:text-sm font-bold">Chloe Chan</div>
+                    <div class="text-[10px] text-indigo-400 font-semibold">5** Pace-Setter</div>
+                  </div>
+                </div>
+                <div id="wave-chloe" class="flex items-end gap-0.5 h-5">
+                  <span class="w-1 h-1.5 bg-indigo-400 rounded-full"></span>
+                  <span class="w-1 h-1.5 bg-indigo-400 rounded-full"></span>
+                  <span class="w-1 h-1.5 bg-indigo-400 rounded-full"></span>
+                  <span class="w-1 h-1.5 bg-indigo-400 rounded-full"></span>
+                </div>
+              </div>
+              <p class="text-[11px] opacity-65 mt-2">邏輯清晰、善於歸納並拋出深度問題。</p>
+            </div>
+
+            <!-- Marcus Wong -->
+            <div id="avatar-marcus" class="glass-card rounded-2xl p-4 border-white/15 transition-all">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center font-bold">B</div>
+                  <div>
+                    <div class="text-xs sm:text-sm font-bold">Marcus Wong</div>
+                    <div class="text-[10px] text-amber-400 font-semibold">Devil's Advocate</div>
+                  </div>
+                </div>
+                <div id="wave-marcus" class="flex items-end gap-0.5 h-5">
+                  <span class="w-1 h-1.5 bg-amber-400 rounded-full"></span>
+                  <span class="w-1 h-1.5 bg-amber-400 rounded-full"></span>
+                  <span class="w-1 h-1.5 bg-amber-400 rounded-full"></span>
+                  <span class="w-1 h-1.5 bg-amber-400 rounded-full"></span>
+                </div>
+              </div>
+              <p class="text-[11px] opacity-65 mt-2">語速較快、喜歡提出反向質疑考驗你的應變。</p>
+            </div>
+
+            <!-- Jason Lau -->
+            <div id="avatar-jason" class="glass-card rounded-2xl p-4 border-white/15 transition-all">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center font-bold">C</div>
+                  <div>
+                    <div class="text-xs sm:text-sm font-bold">Jason Lau</div>
+                    <div class="text-[10px] text-emerald-400 font-semibold">Quiet Candidate</div>
+                  </div>
+                </div>
+                <div id="wave-jason" class="flex items-end gap-0.5 h-5">
+                  <span class="w-1 h-1.5 bg-emerald-400 rounded-full"></span>
+                  <span class="w-1 h-1.5 bg-emerald-400 rounded-full"></span>
+                  <span class="w-1 h-1.5 bg-emerald-400 rounded-full"></span>
+                  <span class="w-1 h-1.5 bg-emerald-400 rounded-full"></span>
+                </div>
+              </div>
+              <p class="text-[11px] opacity-65 mt-2">較害羞寡言—主動邀請他發言可獲溝通策略加分！</p>
+            </div>
+
+            <!-- Candidate D (You) -->
+            <div id="avatar-user" class="glass-card rounded-2xl p-4 border-champagne-400/50 bg-champagne-400/10">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-10 h-10 rounded-full bg-champagne-400 text-obsidian-950 flex items-center justify-center font-extrabold text-xs">YOU</div>
+                  <div>
+                    <div class="text-xs sm:text-sm font-bold">You (Candidate D)</div>
+                    <div id="gi-user-turns-badge" class="text-[10px] text-champagne-400 font-bold">已發言：0 次</div>
+                  </div>
+                </div>
+              </div>
+              <p class="text-[11px] opacity-75 mt-2">建議發言 4–5 次，每次約 35–50 秒。</p>
+            </div>
+          </div>
+
+          <!-- Transcript Feed & Note Card Reference -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-8 glass-card rounded-3xl flex flex-col h-[480px]">
+              <div class="px-5 py-3.5 border-b border-champagne-400/20 flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-champagne-400">
+                  <i class="fa-solid fa-comments mr-1.5"></i> 模擬考場即時對話記錄
+                </span>
+                <span id="gi-turn-indicator" class="text-xs opacity-65">請輸入或點擊麥克風插話發言</span>
+              </div>
+
+              <div id="gi-transcript-feed" class="flex-1 overflow-y-auto p-4 space-y-3">
+                <!-- Messages populated dynamically -->
+              </div>
+
+              <div class="p-3.5 border-t border-champagne-400/20 flex items-center gap-2">
+                <button id="btn-gi-mic" onclick="toggleGIMic()" class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 text-rose-400 border border-rose-500/30 text-xs font-bold hover:bg-rose-500/25 transition shrink-0">
+                  <i class="fa-solid fa-microphone mr-1"></i> <span id="gi-mic-text">語音輸入</span>
+                </button>
+                <input id="gi-input-box" type="text" placeholder="輸入你的英語發言（例如：Building on Chloe's point... What do you think, Jason?）" class="flex-1 rounded-xl bg-black/30 border border-white/15 px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-champagne-400" onkeydown="if(event.key==='Enter') sendGIUserMessage()" />
+                <button onclick="sendGIUserMessage()" class="px-4 py-2.5 rounded-xl bg-champagne-400 text-obsidian-950 text-xs font-extrabold hover:brightness-110 transition shrink-0">
+                  發言 <i class="fa-solid fa-paper-plane ml-1"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Desktop Cue Card -->
+            <div class="lg:col-span-4 glass-card rounded-3xl p-5 h-[480px] overflow-y-auto space-y-3.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-champagne-400 border-b border-champagne-400/20 pb-2">
+                <i class="fa-solid fa-note-sticky mr-1.5"></i> 你的備試筆記卡 (Desk Cue Card)
+              </div>
+              <div id="gi-desk-notecard" class="space-y-2.5 text-xs"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           MODULE 4: INDIVIDUAL RESPONSE (1-MINUTE STUDIO) (個人短講與論點實驗室)
+      ====================================================================== -->
+      <section id="tab-ir" class="tab-panel hidden space-y-6">
+        <div class="glass-card rounded-3xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400 font-mono text-xs font-bold">PART B • 1-MIN STUDIO</span>
+              <h2 class="text-xl font-extrabold">個人短講與論點實驗室 (Individual Response)</h2>
+            </div>
+            <p class="text-xs sm:text-sm opacity-75 mt-1">考場中無準備時間，聽到考官提問後須立即作答 1 分鐘。使用 PREP 論點構建器訓練 5** 結構思維。</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="ir-filter-tier" onchange="pickRandomIRQuestion()" class="px-3.5 py-2.5 rounded-xl bg-black/30 border border-champagne-400/30 text-xs font-semibold focus:outline-none">
+              <option value="All">全部難度題型 (Level 2–5**)</option>
+              <option value="Level 2–3">Level 2–3：個人經驗題</option>
+              <option value="Level 4">Level 4：比較分析題</option>
+              <option value="Level 5">Level 5：利弊對策題</option>
+              <option value="Level 5**">Level 5**：抽象價值思辨題</option>
+            </select>
+            <button onclick="pickRandomIRQuestion()" class="px-4 py-2.5 rounded-xl bg-champagne-400 text-obsidian-950 font-bold text-xs hover:brightness-110 transition">
+              <i class="fa-solid fa-shuffle mr-1"></i> 隨機抽題
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Question Card + 60s Ring Timer + Live Audio Recorder -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="glass-card rounded-3xl p-6 space-y-3">
+              <div class="flex items-center justify-between">
+                <span id="ir-tier-badge" class="px-2.5 py-1 rounded-lg bg-champagne-400/20 text-champagne-400 text-xs font-bold">Level 5** • 抽象價值思辨題</span>
+                <button onclick="speakText(document.getElementById('ir-prompt-text').textContent)" class="text-xs font-bold text-champagne-400 hover:underline">
+                  <i class="fa-solid fa-volume-high mr-1"></i> 考官朗讀題目
+                </button>
+              </div>
+              <p id="ir-prompt-text" class="font-display text-lg sm:text-xl font-bold leading-snug">
+                “Will artificial intelligence eventually replace human teachers, or will human mentorship become even more valuable?”
+              </p>
+              <p id="ir-paper-ref" class="text-xs opacity-60">所屬試卷：AI Tutors in Secondary Schools</p>
+            </div>
+
+            <!-- 60s Circular Ring + Live Mic Visualizer -->
+            <div class="glass-card rounded-3xl p-6 flex flex-col items-center space-y-4">
+              <div class="text-xs font-mono uppercase tracking-widest text-champagne-400">60-Second Precision Timer</div>
+              <div class="relative w-40 h-40 flex items-center justify-center">
+                <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,0.1)" stroke-width="8" fill="none" />
+                  <circle id="ir-ring-progress" cx="60" cy="60" r="52" stroke="#D4AF37" stroke-width="8" fill="none" stroke-dasharray="326.72" stroke-dashoffset="0" stroke-linecap="round" class="transition-all duration-300" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="ir-clock-text" class="font-mono text-3xl font-extrabold gold-gradient-text tabular-nums">01:00</span>
+                  <span id="ir-clock-status" class="text-[10px] font-mono uppercase opacity-65 mt-0.5">Ready</span>
+                </div>
+              </div>
+
+              <!-- Live Canvas Audio Visualizer -->
+              <canvas id="ir-visualizer-canvas" width="280" height="44" class="w-full h-11 rounded-xl bg-black/30 border border-white/10"></canvas>
+
+              <div class="grid grid-cols-2 gap-2.5 w-full">
+                <button onclick="startIRSession()" class="py-2.5 rounded-xl bg-emerald-500 text-obsidian-950 font-extrabold text-xs hover:brightness-110 transition">
+                  <i class="fa-solid fa-microphone mr-1"></i> 開始 1 分鐘錄音
+                </button>
+                <button onclick="stopIRSession()" class="py-2.5 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/35 font-bold text-xs hover:bg-rose-500/30 transition">
+                  <i class="fa-solid fa-stop mr-1"></i> 停止並回放
+                </button>
+              </div>
+
+              <!-- Playback & Self Checklist -->
+              <div id="ir-playback-panel" class="hidden w-full pt-3 border-t border-white/10 space-y-2.5">
+                <div class="text-xs font-bold text-emerald-400"><i class="fa-solid fa-headphones mr-1"></i> 錄音回放（檢查語速、停頓與尾音發音）：</div>
+                <audio id="ir-audio-el" controls class="w-full h-9 rounded-lg"></audio>
+                <div class="grid grid-cols-2 gap-2 text-[11px] opacity-80 pt-1">
+                  <label class="flex items-center gap-1.5"><input type="checkbox" class="accent-champagne-400"> 時長達 50–60 秒</label>
+                  <label class="flex items-center gap-1.5"><input type="checkbox" class="accent-champagne-400"> 具備 2 個完整論點</label>
+                  <label class="flex items-center gap-1.5"><input type="checkbox" class="accent-champagne-400"> 包含具體香港生活例子</label>
+                  <label class="flex items-center gap-1.5"><input type="checkbox" class="accent-champagne-400"> 語調自然無背誦感</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: PREP/PEEL Point Builder + Transcript + 5** Model Response -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="glass-card rounded-3xl p-6 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-champagne-400/20 pb-3">
+                <div>
+                  <h3 class="text-base font-bold">PREP / PEEL 論點構建器 (1-Minute Cue Card)</h3>
+                  <p class="text-xs opacity-65">拆解 60 秒結構：立場 (10s) → 論點一+例子 (20s) → 論點二+思辨 (20s) → 總結 (10s)</p>
+                </div>
+                <button onclick="compilePREPToTranscript()" class="px-3.5 py-2 rounded-xl bg-champagne-400/15 text-champagne-400 border border-champagne-400/35 text-xs font-bold hover:bg-champagne-400/25 transition shrink-0">
+                  <i class="fa-solid fa-wand-sparkles mr-1"></i> 合成結構化講稿
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="p-3 rounded-2xl bg-black/25 border border-white/10">
+                  <label class="block text-[11px] font-bold text-champagne-400 uppercase mb-1">P • Point 明確立場 (0–10s)</label>
+                  <input id="prep-p" type="text" placeholder="Personally, I firmly believe that AI will augment rather than replace teachers..." class="w-full bg-transparent border-b border-white/20 py-1 text-xs focus:outline-none focus:border-champagne-400">
+                </div>
+                <div class="p-3 rounded-2xl bg-black/25 border border-white/10">
+                  <label class="block text-[11px] font-bold text-emerald-400 uppercase mb-1">R & E • Reason 1 + Example (10–30s)</label>
+                  <input id="prep-r1" type="text" placeholder="First, emotional empathy—mentoring stressed DSE students requires human warmth..." class="w-full bg-transparent border-b border-white/20 py-1 text-xs focus:outline-none focus:border-emerald-400">
+                </div>
+                <div class="p-3 rounded-2xl bg-black/25 border border-white/10">
+                  <label class="block text-[11px] font-bold text-indigo-400 uppercase mb-1">R & E • Reason 2 + Deeper Angle (30–50s)</label>
+                  <input id="prep-r2" type="text" placeholder="Second, moral judgment—while AI grades grammar, teachers cultivate values..." class="w-full bg-transparent border-b border-white/20 py-1 text-xs focus:outline-none focus:border-indigo-400">
+                </div>
+                <div class="p-3 rounded-2xl bg-black/25 border border-white/10">
+                  <label class="block text-[11px] font-bold text-purple-400 uppercase mb-1">P • Point Reiteration 昇華收尾 (50–60s)</label>
+                  <input id="prep-end" type="text" placeholder="Ultimately, technology is a tool, but human mentorship remains irreplaceable." class="w-full bg-transparent border-b border-white/20 py-1 text-xs focus:outline-none focus:border-purple-400">
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="text-xs font-bold">你的短講文本 (語音自動轉錄或手動輸入)</label>
+                  <span id="ir-words-counter" class="font-mono text-[11px] opacity-65 tabular-nums">0 words (理想語速: 115–145 words)</span>
+                </div>
+                <textarea id="ir-transcript-textarea" rows="4" oninput="updateIRWords()" placeholder="點擊左側「開始 1 分鐘錄音」說話，或直接在此輸入英文短講內容..." class="w-full rounded-2xl bg-black/30 border border-white/15 p-3.5 text-xs sm:text-sm leading-relaxed focus:outline-none focus:border-champagne-400"></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <button id="btn-ir-5star-sample" onclick="generateIRModelAnswer()" class="px-4 py-2.5 rounded-xl border border-champagne-400/40 bg-champagne-400/10 text-champagne-400 text-xs font-bold hover:bg-champagne-400/20 transition">
+                  <i class="fa-solid fa-crown mr-1"></i> 生成 5** 滿分示範回答
+                </button>
+                <button onclick="submitIRToGrader()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-champagne-400 to-champagne-500 text-obsidian-950 font-extrabold text-xs shadow hover:brightness-110 transition">
+                  <i class="fa-solid fa-scale-balanced mr-1"></i> 送交考評局大綱評分
+                </button>
+              </div>
+            </div>
+
+            <!-- 5** Model Sample Box -->
+            <div id="ir-model-card" class="hidden glass-card rounded-3xl p-6 border-champagne-400/40 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-champagne-400">
+                  <i class="fa-solid fa-award mr-1.5"></i> Level 5** (Band 7/7) 滿分示範與結構拆解
+                </span>
+                <button onclick="speakText(document.getElementById('ir-model-plain').textContent)" class="px-3 py-1 rounded-lg bg-champagne-400/20 text-champagne-400 text-xs font-bold">
+                  <i class="fa-solid fa-volume-high mr-1"></i> 聆聽 5** 語調
+                </button>
+              </div>
+              <div id="ir-model-html" class="text-xs sm:text-sm leading-relaxed opacity-95"></div>
+              <div id="ir-model-plain" class="hidden"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           MODULE 5: HKEAA OFFICIAL RUBRIC GRADER (考評局大綱 AI 評分系統)
+      ====================================================================== -->
+      <section id="tab-grader" class="tab-panel hidden space-y-6">
+        <div class="glass-card rounded-3xl p-6 space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display text-2xl font-extrabold">考評局大綱 AI 評分系統 <span class="text-base font-sans font-normal opacity-70">HKEAA Official Rubric</span></h2>
+              <p class="text-xs sm:text-sm opacity-75 mt-1">嚴格依據香港考評局 Paper 4 四大評分準則（每項 0–7 分，總分 28 分對照 Level 1 至 5**）進行逐項診斷與句式升格。</p>
+            </div>
+            <button onclick="document.getElementById('rubric-matrix').classList.toggle('hidden')" class="px-4 py-2.5 rounded-xl border border-champagne-400/35 text-champagne-400 text-xs font-bold hover:bg-champagne-400/10 transition self-start">
+              <i class="fa-solid fa-table-columns mr-1.5"></i> 查閱考評局官方等級描述表 (Levels 1–7)
+            </button>
+          </div>
+
+          <!-- Expandable Official HKEAA Level Descriptors Matrix -->
+          <div id="rubric-matrix" class="hidden overflow-x-auto rounded-2xl border border-champagne-400/25">
+            <table class="min-w-full text-xs text-left border-collapse">
+              <thead class="bg-champagne-400/20 text-champagne-300 font-bold">
+                <tr>
+                  <th class="p-3">分數 / 等級</th>
+                  <th class="p-3">Pronunciation & Delivery (發音及表達)</th>
+                  <th class="p-3">Communication Strategies (溝通策略)</th>
+                  <th class="p-3">Vocabulary & Patterns (詞彙及句式)</th>
+                  <th class="p-3">Ideas & Organization (意念及組織)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/10">
+                <tr class="bg-champagne-400/5">
+                  <td class="p-3 font-mono font-extrabold text-champagne-400">7 分 (5**)</td>
+                  <td class="p-3">語音語調自然流暢，重音節奏地道，聽者毫無費力感。</td>
+                  <td class="p-3">自然主導並推動討論，機智邀請沉默組員，展現積極聆聽。</td>
+                  <td class="p-3">靈活運用豐富地道詞彙搭配與複雜句式，幾無語法錯誤。</td>
+                  <td class="p-3">論點深刻具洞見，結構嚴密連貫，例證極具說服力。</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-mono font-bold">6 分 (5*)</td>
+                  <td class="p-3">發音清晰流利，語速適中，偶有極輕微口誤不影響理解。</td>
+                  <td class="p-3">能針對他人觀點作出有深度回應，善用多樣化轉折與總結句型。</td>
+                  <td class="p-3">具備豐富主題詞彙，句式多變，準確度高。</td>
+                  <td class="p-3">意念充實有條理，能提供充分理據與生活實例支持。</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-mono font-bold">5 分 (5)</td>
+                  <td class="p-3">整體流暢易懂，構思複雜句子時偶有短暫停頓。</td>
+                  <td class="p-3">積極參與輪流發言，懂得先肯定組員再補充個人看法。</td>
+                  <td class="p-3">詞彙量良好，嘗試運用複合句且大多準確。</td>
+                  <td class="p-3">觀點切題連貫，組織清晰，具備基本論證細節。</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-mono font-bold">4 分 (4)</td>
+                  <td class="p-3">基本可理解，但語調略顯平淡或有明顯猶豫停頓。</td>
+                  <td class="p-3">能參與討論，主要依賴基本同意/反對套語。</td>
+                  <td class="p-3">日常詞彙足夠應付話題，簡單句與複合句並用。</td>
+                  <td class="p-3">主旨明確，但論點展開略顯單薄或重複。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase opacity-75 mb-1">評分模式 Exam Part</label>
+              <select id="grader-part-select" class="w-full rounded-xl bg-black/30 border border-white/15 px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none">
+                <option value="Group Interaction (Part A)">Part A: Group Interaction (小組討論)</option>
+                <option value="Individual Response (Part B)">Part B: Individual Response (個人短講)</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-bold uppercase opacity-75 mb-1">考試題目 Exam Prompt</label>
+              <input id="grader-topic-input" type="text" value="AI Tutors in Secondary Schools" class="w-full rounded-xl bg-black/30 border border-white/15 px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-champagne-400">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase opacity-75 mb-1">考生發言文本 Candidate Transcript</label>
+            <textarea id="grader-transcript-input" rows="5" placeholder="貼上你的英文發言記錄，或從小組討論 / 個人短講頁面一鍵導入..." class="w-full rounded-2xl bg-black/30 border border-white/15 p-4 text-xs sm:text-sm leading-relaxed focus:outline-none focus:border-champagne-400"></textarea>
+          </div>
+
+          <div class="flex justify-end">
+            <button id="btn-evaluate-rubric" onclick="evaluateWithRubric()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-champagne-400 to-champagne-500 text-obsidian-950 font-extrabold text-xs sm:text-sm shadow-lg hover:brightness-110 transition flex items-center gap-2">
+              <i class="fa-solid fa-gavel"></i> 執行考評局四大範疇評分
+            </button>
+          </div>
+        </div>
+
+        <!-- Grading Report Output -->
+        <div id="grader-output-section" class="hidden space-y-6">
+          <div class="glass-card rounded-3xl p-6 sm:p-8 border-champagne-400/40 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-2xl">
+              <span class="text-xs font-mono uppercase tracking-widest text-champagne-400">HKEAA Official Rubric Assessment Report</span>
+              <div class="flex items-baseline gap-3">
+                <span id="rep-level" class="font-display text-4xl sm:text-5xl font-extrabold gold-gradient-text">Level 5*</span>
+                <span id="rep-marks" class="font-mono text-lg font-bold opacity-80 tabular-nums">(23 / 28 Marks)</span>
+              </div>
+              <p id="rep-summary" class="text-xs sm:text-sm opacity-85 leading-relaxed"></p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 shrink-0">
+              <div class="p-3.5 rounded-2xl bg-black/30 border border-white/10 text-center">
+                <div class="text-[11px] opacity-65">Pronunciation</div>
+                <div id="rep-s0" class="font-mono text-2xl font-extrabold text-champagne-400 mt-1 tabular-nums">6/7</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-black/30 border border-white/10 text-center">
+                <div class="text-[11px] opacity-65">Comm. Strategy</div>
+                <div id="rep-s1" class="font-mono text-2xl font-extrabold text-emerald-400 mt-1 tabular-nums">6/7</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-black/30 border border-white/10 text-center">
+                <div class="text-[11px] opacity-65">Vocab & Grammar</div>
+                <div id="rep-s2" class="font-mono text-2xl font-extrabold text-indigo-400 mt-1 tabular-nums">5/7</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-black/30 border border-white/10 text-center">
+                <div class="text-[11px] opacity-65">Ideas & Org.</div>
+                <div id="rep-s3" class="font-mono text-2xl font-extrabold text-purple-400 mt-1 tabular-nums">6/7</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="glass-card rounded-3xl p-6 space-y-3">
+              <h3 class="text-base font-bold text-champagne-400"><i class="fa-solid fa-clipboard-list mr-1.5"></i> 四大範疇考官評語 (Domain Justifications)</h3>
+              <div id="rep-domains-list" class="space-y-3"></div>
+            </div>
+            <div class="glass-card rounded-3xl p-6 space-y-3">
+              <h3 class="text-base font-bold text-emerald-400"><i class="fa-solid fa-arrow-trend-up mr-1.5"></i> 你的原句 vs 5** 升格表達</h3>
+              <div id="rep-upgrades-list" class="space-y-3"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           MODULE 6: 5** VOCABULARY & FLASHCARDS VAULT (5** 高階詞庫與閃卡)
+      ====================================================================== -->
+      <section id="tab-vocab" class="tab-panel hidden space-y-6">
+        <div class="glass-card rounded-3xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="font-display text-2xl font-extrabold">5** 高階詞庫與閃卡 <span class="text-base font-sans font-normal opacity-70">Lexicon Vault</span></h2>
+            <p class="text-xs sm:text-sm opacity-75 mt-1">掌握考評局高分互動套語、6 大主題高階詞彙搭配，並使用 3D 翻轉閃卡強化記憶。</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="switchVocabTab('formulas')" id="vbtn-formulas" class="v-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-champagne-400 text-obsidian-950">1. 高分互動套語</button>
+            <button onclick="switchVocabTab('collocations')" id="vbtn-collocations" class="v-tab-btn px-4 py-2 rounded-xl text-xs font-semibold glass-card opacity-80">2. 主題高階搭配</button>
+            <button onclick="switchVocabTab('flashcards')" id="vbtn-flashcards" class="v-tab-btn px-4 py-2 rounded-xl text-xs font-semibold glass-card opacity-80">3. 我的詞庫與 3D 閃卡</button>
+          </div>
+        </div>
+
+        <!-- Subtab 1: Formulas -->
+        <div id="vocab-panel-formulas" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <!-- Subtab 2: Collocations -->
+        <div id="vocab-panel-collocations" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+        <!-- Subtab 3: Notebook & 3D Flip Flashcards -->
+        <div id="vocab-panel-flashcards" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 glass-card rounded-3xl p-6 space-y-4">
+            <h3 class="text-base font-bold">我的 2028 專屬生詞本 (Saved Lexicon)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <input id="new-vocab-en" type="text" placeholder="英文詞彙/句型" class="rounded-xl bg-black/30 border border-white/15 px-3 py-2 text-xs focus:outline-none focus:border-champagne-400">
+              <input id="new-vocab-cn" type="text" placeholder="中文釋義" class="rounded-xl bg-black/30 border border-white/15 px-3 py-2 text-xs focus:outline-none focus:border-champagne-400">
+              <button onclick="addUserVocab()" class="rounded-xl bg-champagne-400 text-obsidian-950 font-bold text-xs py-2 hover:brightness-110 transition">
+                <i class="fa-solid fa-plus mr-1"></i> 新增至詞庫
+              </button>
+            </div>
+            <input id="new-vocab-ex" type="text" placeholder="DSE 口試實戰例句..." class="w-full rounded-xl bg-black/30 border border-white/15 px-3 py-2 text-xs focus:outline-none focus:border-champagne-400">
+            <div id="user-vocab-list" class="divide-y divide-white/10 max-h-72 overflow-y-auto"></div>
+          </div>
+
+          <!-- 3D Flip Card -->
+          <div class="lg:col-span-5 glass-card rounded-3xl p-6 flex flex-col justify-between space-y-5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-champagne-400 uppercase"><i class="fa-solid fa-rotate mr-1"></i> 3D 主動回憶閃卡</span>
+              <span id="fc-index-label" class="font-mono opacity-65">1 / 1</span>
+            </div>
+
+            <div class="perspective-1000 h-56 cursor-pointer" onclick="document.getElementById('fc-inner').classList.toggle('rotate-y-180')">
+              <div id="fc-inner" class="relative w-full h-full transform-style-3d">
+                <!-- Front -->
+                <div class="absolute inset-0 backface-hidden rounded-2xl bg-black/35 border border-champagne-400/35 p-6 flex flex-col items-center justify-center text-center">
+                  <span class="text-[10px] font-mono uppercase tracking-widest text-champagne-400">點擊卡片翻面</span>
+                  <div id="fc-front-en" class="font-display text-2xl font-extrabold mt-3">double-edged sword</div>
+                  <button onclick="event.stopPropagation(); speakText(document.getElementById('fc-front-en').textContent)" class="mt-4 px-3 py-1 rounded-lg bg-champagne-400/20 text-champagne-400 text-xs font-bold">
+                    <i class="fa-solid fa-volume-high mr-1"></i> 發音
+                  </button>
+                </div>
+                <!-- Back -->
+                <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl bg-champagne-400/15 border border-champagne-400/45 p-6 flex flex-col items-center justify-center text-center space-y-2">
+                  <div id="fc-back-cn" class="text-lg font-bold text-champagne-300">双刃剑（有利有弊的事物）</div>
+                  <p id="fc-back-ex" class="text-xs opacity-85 italic leading-relaxed"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex gap-3">
+              <button onclick="stepFlashcard(-1)" class="flex-1 py-2.5 rounded-xl border border-white/15 hover:bg-white/5 text-xs font-bold">上一張</button>
+              <button onclick="stepFlashcard(1)" class="flex-1 py-2.5 rounded-xl bg-champagne-400 text-obsidian-950 text-xs font-bold">下一張</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           MODULE 7: 5** EXAM STRATEGY MASTERCLASS (5** 應試心法與技巧指南)
+      ====================================================================== -->
+      <section id="tab-skills" class="tab-panel hidden space-y-6">
+        <div class="glass-card rounded-3xl p-6">
+          <h2 class="font-display text-2xl font-extrabold">5** 應試心法與技巧指南 <span class="text-base font-sans font-normal opacity-70">Examiner Masterclass</span></h2>
+          <p class="text-xs sm:text-sm opacity-75 mt-1">針對香港考評局最新評分標準，拆解備試 10 分鐘黃金分配、小組互動策略、突發危機處理及考官大忌。</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="glass-card rounded-3xl p-6 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-champagne-400/20 text-champagne-400 flex items-center justify-center font-bold"><i class="fa-solid fa-stopwatch"></i></div>
+            <h3 class="text-lg font-bold">1. 10 分鐘備試筆記黃金分配 (Note-Taking Blueprint)</h3>
+            <ul class="space-y-2 text-xs sm:text-sm opacity-85 leading-relaxed">
+              <li><strong class="text-champagne-400">第 0–2 分鐘（審題定位）：</strong>圈出文本體裁（如校內通告、論壇帖文）、對象及三個討論要點。</li>
+              <li><strong class="text-champagne-400">第 2–7 分鐘（PEEL 關鍵詞）：</strong>每點只寫 2 個核心詞 + 1 個香港生活實例。<strong>嚴禁寫完整句子</strong>，低頭讀稿會直接拖低 Pronunciation & Delivery 分數。</li>
+              <li><strong class="text-champagne-400">第 7–10 分鐘（開場與高階詞）：</strong>構思 15 秒自然開場白，並在筆記卡角落寫下 4 個 5** 詞彙搭配備用。</li>
+            </ul>
+          </div>
+
+          <div class="glass-card rounded-3xl p-6 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold"><i class="fa-solid fa-people-arrows"></i></div>
+            <h3 class="text-lg font-bold">2. 高分溝通策略：主導而不霸道 (High-Yield Moves)</h3>
+            <ul class="space-y-2 text-xs sm:text-sm opacity-85 leading-relaxed">
+              <li><strong class="text-emerald-400">35–50 秒黃金發言長度：</strong>每次發言控制在 45 秒左右，長篇大論獨白（Monologue）會扣減 Communication Strategies 分數。</li>
+              <li><strong class="text-emerald-400">ABA 互動公式：</strong>Acknowledge（肯定組員）→ Bridge（過渡銜接）→ Add（提出新角度）。</li>
+              <li><strong class="text-emerald-400">拯救沉默組員（5** 關鍵動作）：</strong>若討論過半仍有組員未發言，主動眼神交流並邀請：<em>“Candidate C, we’d love to hear your take on this.”</em></li>
+            </ul>
+          </div>
+
+          <div class="glass-card rounded-3xl p-6 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3 class="text-lg font-bold">3. 考場突發危機處理協議 (Crisis Recovery Protocols)</h3>
+            <ul class="space-y-2 text-xs sm:text-sm opacity-85 leading-relaxed">
+              <li><strong class="text-indigo-400">突然腦袋空白：</strong>用自然思考緩衝語爭取 3 秒組織：<em>“That’s a thought-provoking angle—let me put it this way...”</em></li>
+              <li><strong class="text-indigo-400">組員偏離主題：</strong>禮貌拉回正軌：<em>“That’s an interesting point, though keeping our exam prompt in mind, shall we focus on...?”</em></li>
+              <li><strong class="text-indigo-400">被強勢組員打斷：</strong>保持微笑與風度：<em>“Hold on, let me finish this quick thought, and then I’d love to hear yours.”</em></li>
+            </ul>
+          </div>
+
+          <div class="glass-card rounded-3xl p-6 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold"><i class="fa-solid fa-ban"></i></div>
+            <h3 class="text-lg font-bold">4. 考官大忌與 IR 1 分鐘節奏 (Examiner Pet Peeves)</h3>
+            <ul class="space-y-2 text-xs sm:text-sm opacity-85 leading-relaxed">
+              <li><strong class="text-rose-400">忌背誦萬能模版：</strong>考官對 <em>“Every coin has two sides”</em> 等機械式套語極為反感，務必結合題目具體情境作答。</li>
+              <li><strong class="text-rose-400">忌過早結束 IR：</strong>Part B 個人短講若只講 25 秒便停下會嚴重失分；若時間有餘，立即補充個人經歷或社會觀察。</li>
+              <li><strong class="text-rose-400">忌零眼神交流：</strong>發言時應輪流望向三位組員與考官，展現自信與溝通意識。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       SETTINGS & 2028 TARGET CUSTOMIZATION MODAL
+  ========================================================================== -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="glass-card rounded-3xl max-w-lg w-full p-6 sm:p-7 space-y-5 border-champagne-400/40">
+      <div class="flex items-center justify-between border-b border-champagne-400/20 pb-3">
+        <h3 class="font-display text-xl font-bold gold-gradient-text">2028 備考目標與系統設定</h3>
+        <button onclick="closeSettingsModal()" class="p-1.5 rounded-lg opacity-70 hover:opacity-100"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <div class="space-y-4 text-xs sm:text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-champagne-400 uppercase mb-1">2028 DSE 開考日期時間</label>
+            <input id="set-exam-date" type="datetime-local" value="2028-03-15T09:00" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-xs focus:outline-none focus:border-champagne-400">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-champagne-400 uppercase mb-1">2028 目標等級 Target</label>
+            <select id="set-target-grade" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-xs focus:outline-none">
+              <option value="5**">Level 5** (頂尖奪星)</option>
+              <option value="5*">Level 5* (卓越表現)</option>
+              <option value="5">Level 5 (優良水平)</option>
+              <option value="4">Level 4 (穩健達標)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-champagne-400 uppercase mb-1">
+            Gemini API Key <span class="opacity-60 font-normal normal-case">(選填，填入後啟用即時 AI 考官評分與動態組員對話)</span>
+          </label>
+          <input id="set-api-key" type="password" placeholder="AIzaSy..." class="w-full rounded-xl bg-black/35 border border-white/15 px-3.5 py-2.5 text-xs font-mono focus:outline-none focus:border-champagne-400">
+          <p class="text-[11px] opacity-60 mt-1">安全提示：API Key 僅儲存在你本機瀏覽器的 localStorage 中，不會上傳至任何第三方伺服器。</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold opacity-80 uppercase mb-1">語音口音 TTS Accent</label>
+            <select id="set-tts-accent" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-xs">
+              <option value="en-GB">British English (英式發音)</option>
+              <option value="en-US">American English (美式發音)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold opacity-80 uppercase mb-1">語音語速 TTS Speed</label>
+            <select id="set-tts-rate" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-xs">
+              <option value="0.95">0.95x (考場標準清晰)</option>
+              <option value="1.05">1.05x (自然流暢)</option>
+              <option value="0.85">0.85x (慢速精聽)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-champagne-400/20 flex flex-wrap items-center justify-between gap-3">
+        <button onclick="exportProgressJSON()" class="px-3.5 py-2 rounded-xl border border-white/15 hover:bg-white/5 text-xs font-semibold">
+          <i class="fa-solid fa-download mr-1"></i> 匯出備戰進度
+        </button>
+        <div class="flex gap-2">
+          <button onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl border border-white/15 text-xs font-semibold">取消</button>
+          <button onclick="saveSettings()" class="px-5 py-2 rounded-xl bg-champagne-400 text-obsidian-950 font-extrabold text-xs hover:brightness-110">儲存設定</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. DATA: 10 COMPLETE HKEAA PAPER 4 EXAM PAPERS (6 THEMES)
+    ========================================================================= */
+    const HKEAA_PAPERS = [
+      {
+        id: 'p1',
+        theme: 'Technology & AI',
+        title: 'AI Tutors in Secondary Schools',
+        stimulus: '<strong>Principal’s Circular — Pilot AI Learning Companion</strong><br>Our school is considering introducing a 24/7 generative AI tutor for all senior secondary students to provide instant essay feedback and personalized exam drills. However, some teachers express concern over academic dishonesty and reduced human interaction.',
+        bullets: [
+          'the benefits of using AI tutors for senior secondary students',
+          'the potential drawbacks and ethical concerns of AI in learning',
+          'how the school can ensure students use AI responsibly'
+        ],
+        ir: [
+          { tier: 'Level 2–3', q: 'Have you ever used AI tools to help with your homework? How was your experience?' },
+          { tier: 'Level 4', q: 'How does learning from an AI app differ from asking a human teacher after class?' },
+          { tier: 'Level 5', q: 'Do you think schools should ban generative AI during take-home assignments? Why or why not?' },
+          { tier: 'Level 5**', q: 'Will artificial intelligence eventually replace human teachers, or will human mentorship become even more valuable?' }
+        ]
+      },
+      {
+        id: 'p2',
+        theme: 'Youth & Education',
+        title: 'Four-Day School Week Trial in Hong Kong',
+        stimulus: '<strong>Hong Kong Youth Policy Forum</strong><br>To combat chronic sleep deprivation among secondary students, an education think tank has proposed a four-day school week—extending Monday to Thursday classes by 45 minutes while turning Friday into a self-directed wellness and project day.',
+        bullets: [
+          'how a four-day school week might affect students’ academic performance',
+          'the impact of this arrangement on students’ mental health and family life',
+          'what practical challenges schools and working parents might face'
+        ],
+        ir: [
+          { tier: 'Level 2–3', q: 'How do you usually spend your weekends to recover from school stress?' },
+          { tier: 'Level 4', q: 'What is the biggest source of academic stress for Hong Kong students today?' },
+          { tier: 'Level 5', q: 'Would you support a four-day school week at your own school? Explain your view.' },
+          { tier: 'Level 5**', q: 'Does spending more hours inside a classroom necessarily lead to higher-quality education?' }
+        ]
+      },
+      {
+        id: 'p3',
+        theme: 'Culture & Hong Kong Heritage',
+        title: 'Revitalizing Traditional Dai Pai Dong Culture',
+        stimulus: '<strong>Metro Heritage Feature</strong><br>Fewer than 25 licensed open-air food stalls (Dai Pai Dong) remain in Hong Kong. While young entrepreneurs propose modernizing them with air-conditioned seating and QR ordering to attract tourists, conservationists warn this could erase their authentic street-food soul.',
+        bullets: [
+          'why traditional Dai Pai Dong stalls are disappearing in Hong Kong',
+          'whether modernizing these stalls helps or harms local heritage',
+          'creative ways to promote Hong Kong’s culinary heritage to young people'
+        ],
+        ir: [
+          { tier: 'Level 2–3', q: 'What is your favourite traditional Hong Kong street food, and why do you enjoy it?' },
+          { tier: 'Level 4', q: 'Why do many young people prefer trendy cafés over traditional Cha Chaan Teng?' },
+          { tier: 'Level 5', q: 'How can the government encourage young chefs to inherit traditional culinary crafts?' },
+          { tier: 'Level 5**', q: 'In a hyper-modern metropolis like Hong Kong, is urban development inevitably at odds with cultural preservation?' }
+        ]
+      },
+      {
+        id: 'p4',
+        theme: 'Environment & Sustainability',
+        title: 'Campus Plastic-Free & Green Canteen Policy',
+        stimulus: '<strong>Green Campus Initiative — Zero Disposables!</strong><br>Following Hong Kong’s single-use plastic regulations, our school canteen will stop supplying disposable takeaway boxes. Students must bring reusable lunchboxes or pay a $10 deposit for a rental container, which some students find inconvenient after sports training.',
+        bullets: [
+          'the effectiveness of a container deposit scheme in reducing campus waste',
+          'the practical difficulties students and canteen staff might encounter',
+          'other impactful ways to cultivate a green school culture'
+        ],
+        ir: [
+          { tier: 'Level 2–3', q: 'What eco-friendly habits do you practice in your daily life?' },
+          { tier: 'Level 4', q: 'Why do people still rely on disposable plastics despite knowing their environmental harm?' },
+          { tier: 'Level 5', q: 'Are financial penalties more effective than environmental education in changing behaviour?' },
+          { tier: 'Level 5**', q: 'Should individual consumers or large corporations bear greater responsibility for combating climate change?' }
+        ]
+      },
+      {
+        id: 'p5',
+        theme: 'Social Issues',
+        title: 'Teenage Influencers & Sponsored Content',
+        stimulus: '<strong>Youth Digital Trends Magazine</strong><br>More secondary students are becoming content creators on short-video platforms, earning income through sponsored reviews. Consumer watchdogs warn that some teenage creators promote unverified skincare or supplement products without disclosing paid partnerships.',
+        bullets: [
+          'why becoming a social media influencer appeals to teenagers today',
+          'the ethical risks of unregulated influencer marketing on young followers',
+          'how schools can strengthen students’ digital media literacy'
+        ],
+        ir: [
+          { tier: 'Level 2–3', q: 'Have you ever bought a product recommended by an online creator? Were you satisfied?' },
+          { tier: 'Level 4', q: 'How do social media influencers affect teenagers differently from traditional movie stars?' },
+          { tier: 'Level 5', q: 'Should teenagers under 18 be restricted from signing commercial sponsorship deals?' },
+          { tier: 'Level 5**', q: 'Has social media democratized talent, or has it created a culture obsessed with superficial validation?' }
+        ]
+      },
+      {
+        id: 'p6',
+        theme: 'Future Workplace',
+        title: 'Rise of the Gig Economy & Slash Careers',
+        stimulus: '<strong>Hong Kong Career Guidance Digest</strong><br>Instead of pursuing traditional 9-to-5 corporate jobs, many young graduates in Hong Kong are choosing “slash careers”—combining freelance design, tutoring, and e-commerce. While offering autonomy, slashers face unstable income and lack medical benefits.',
+        bullets: [
+          'why flexible slash careers are increasingly popular among young people',
+          'the financial and career risks of working outside traditional companies',
+          'what skills secondary students should develop to thrive in the future workplace'
+        ],
+        ir: [
+          { tier: 'Level 2–3', q: 'What is your dream career, and what inspired your interest in it?' },
+          { tier: 'Level 4', q: 'What are the main differences between working for a large corporation and freelancing?' },
+          { tier: 'Level 5', q: 'Do you think job stability is more important than personal passion when choosing a career?' },
+          { tier: 'Level 5**', q: 'How should Hong Kong’s education system evolve to prepare students for jobs that do not yet exist?' }
+        ]
+      },
+      {
+        id: 'p7',
+        theme: 'Social Issues',
+        title: 'Cashless Society & Elderly Digital Inclusion',
+        stimulus: '<strong>Smart City Hong Kong Report</strong><br>While mobile wallets and QR-code restaurant ordering have become ubiquitous across Hong Kong, many elderly residents feel marginalized—struggling with tiny smartphone interfaces and shops that refuse physical cash.',
+        bullets: [
+          'the convenience a cashless society brings to Hong Kong citizens',
+          'the daily barriers elderly citizens face in an increasingly digital city',
+          'how businesses and youth volunteers can promote digital inclusion'
+        ],
+        ir: [
+          { tier: 'Level 2–3', q: 'Have you ever taught an older family member how to use a smartphone app?' },
+          { tier: 'Level 4', q: 'What obstacles prevent some senior citizens from adopting mobile payments?' },
+          { tier: 'Level 5', q: 'Should retail shops in Hong Kong be legally required to accept cash?' },
+          { tier: 'Level 5**', q: 'How can a smart city pursue rapid technological innovation without leaving vulnerable groups behind?' }
+        ]
+      },
+      {
+        id: 'p8',
+        theme: 'Youth & Education',
+        title: 'Mandatory Community Service for Graduation',
+        stimulus: '<strong>Senior Secondary Curriculum Consultation</strong><br>To foster civic empathy, the Student Development Committee proposes requiring every student to complete 30 hours of community service before graduation. Critics argue forced volunteering undermines genuine altruism and adds exam pressure.',
+        bullets: [
+          'the personal benefits teenagers gain from community volunteering',
+          'whether making service mandatory defeats the spirit of genuine willingness',
+          'what types of volunteer initiatives are most meaningful for Hong Kong youth'
+        ],
+        ir: [
+          { tier: 'Level 2–3', q: 'Tell me about a memorable volunteering or charity activity you have joined.' },
+          { tier: 'Level 4', q: 'How does visiting elderly neighbours differ from raising funds through flag days?' },
+          { tier: 'Level 5', q: 'Should universities weigh community service heavily in admissions?' },
+          { tier: 'Level 5**', q: 'If someone volunteers primarily to strengthen their résumé, is the act still valuable to society?' }
+        ]
+      },
+      {
+        id: 'p9',
+        theme: 'Technology & AI',
+        title: 'Virtual Reality (VR) Field Trips in Schools',
+        stimulus: '<strong>EdTech Innovation Grant Proposal</strong><br>Instead of costly overseas study tours, our school is evaluating VR headsets that allow students to “walk” through ancient Rome or explore the Amazon rainforest during Geography and History lessons.',
+        bullets: [
+          'how VR technology can make classroom learning more engaging',
+          'the limitations of virtual experiences compared to real-world travel',
+          'how schools should balance high-tech tools with traditional field trips'
+        ],
+        ir: [
+          { tier: 'Level 2–3', q: 'What was the most memorable school field trip you have ever attended?' },
+          { tier: 'Level 4', q: 'How does experiencing a historical site in VR compare to visiting it in person?' },
+          { tier: 'Level 5', q: 'Is investing in expensive VR equipment a wise use of school funding?' },
+          { tier: 'Level 5**', q: 'As virtual simulations become indistinguishable from reality, will people lose the desire to explore the physical world?' }
+        ]
+      },
+      {
+        id: 'p10',
+        theme: 'Environment & Sustainability',
+        title: 'Fast Fashion & Youth Consumption Habits',
+        stimulus: '<strong>Sustainable Youth Forum</strong><br>Ultra-cheap online fashion platforms release thousands of new styles daily, tempting teenagers to buy trendy outfits worn only a few times before being discarded into Hong Kong’s overflowing landfills.',
+        bullets: [
+          'why fast fashion is so attractive to secondary school students',
+          'the environmental and ethical consequences of disposable clothing',
+          'practical alternatives to encourage sustainable fashion among teenagers'
+        ],
+        ir: [
+          { tier: 'Level 2–3', q: 'What factors do you consider most when buying new clothes?' },
+          { tier: 'Level 4', q: 'How is thrifting or buying second-hand clothes viewed among Hong Kong teenagers?' },
+          { tier: 'Level 5', q: 'What role can social media play in curbing overconsumption among youth?' },
+          { tier: 'Level 5**', q: 'Can ethical consumerism truly reform global industries, or is strict government regulation indispensable?' }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       2. VOCABULARY & FUNCTIONAL PHRASES DATA
+    ========================================================================= */
+    const FORMULAS_DATA = [
+      {
+        title: '開場與破冰 Initiating',
+        items: [
+          { en: 'Good morning everyone. Today we are here to discuss...', cn: '各位早安，今天我們聚在一起討論……' },
+          { en: 'To kick things off, shall we look at the first point on our paper?', cn: '為了順利展開討論，我們先探討題目中的第一點好嗎？' },
+          { en: 'Before diving in, it’s worth clarifying what we mean by...', cn: '在深入討論前，先厘清……的定義會很有幫助。' }
+        ]
+      },
+      {
+        title: '附和與延伸 Building & Extending',
+        items: [
+          { en: 'Building on Chloe’s insightful point, I’d like to add that...', cn: '順着Chloe極具洞見的觀點，我想補充一點……' },
+          { en: 'That resonates strongly with me, especially when we consider...', cn: '我深有同感，尤其是當我們考慮到……' },
+          { en: 'You’ve hit the nail on the head. Another dimension is...', cn: '你真是一針見血。這個議題的另一個層面是……' }
+        ]
+      },
+      {
+        title: '邀請沉默組員 Inviting Quiet Peers (5**)',
+        items: [
+          { en: 'Jason, you’ve been quite quiet so far—what’s your take on this?', cn: 'Jason，你剛才一直比較安靜——你對此有什麼看法？' },
+          { en: 'Before we move forward, Jason, would you like to weigh in?', cn: '在我們繼續之前，Jason，你想發表一下意見嗎？' },
+          { en: 'We’d love to hear your perspective on this issue, Jason.', cn: 'Jason，我們很想聽聽你對這個問題的看法。' }
+        ]
+      },
+      {
+        title: '禮貌反駁 Polite Disagreement',
+        items: [
+          { en: 'I see where Marcus is coming from; however, from another angle...', cn: '我理解Marcus的出發點；不過從另一個角度來看……' },
+          { en: 'While that’s a valid concern, we shouldn’t overlook...', cn: '雖然這確實是個合理的擔憂，但我們不應忽視……' },
+          { en: 'I’m inclined to take a slightly different stance because...', cn: '在这个問題上我傾向持略微不同的立場，因為……' }
+        ]
+      },
+      {
+        title: '推動進度與總結 Summarizing',
+        items: [
+          { en: 'Since time is ticking, shall we move on to the next bullet point?', cn: '由於時間有限，我們進入下一個討論要點好嗎？' },
+          { en: 'Having weighed the pros and cons, let’s explore feasible solutions.', cn: '權衡了利弊之後，讓我們探討切實可行的解決方案。' },
+          { en: 'To wrap up our fruitful discussion, we all seem to agree that...', cn: '總結我們富有成效的討論，我們似乎達成了共識……' }
+        ]
+      },
+      {
+        title: 'IR 個人短講高分路標 Signposting',
+        items: [
+          { en: 'Personally, I firmly believe that... for two compelling reasons.', cn: '就我個人而言，我堅信……基於兩個令人信服的理由。' },
+          { en: 'A prime example of this in Hong Kong is...', cn: '在香港，這方面的一個典型例子就是……' },
+          { en: 'All in all, striking a pragmatic balance is the way forward.', cn: '總而言之，取得務實的平衡才是未來之道。' }
+        ]
+      }
+    ];
+
+    const COLLOCATIONS_DATA = [
+      { theme: 'Technology & AI', en: 'double-edged sword', cn: '雙刃劍（有利有弊的事物）', ex: 'Generative AI is a double-edged sword that enhances productivity while risking academic dishonesty.' },
+      { theme: 'Technology & AI', en: 'foster critical thinking', cn: '培養批判性思維', ex: 'Human teachers play an irreplaceable role in fostering critical thinking and moral empathy.' },
+      { theme: 'Youth & Education', en: 'chronic sleep deprivation', cn: '長期睡眠不足', ex: 'Intense tutorial schedules often result in chronic sleep deprivation among DSE candidates.' },
+      { theme: 'Youth & Education', en: 'holistic personal development', cn: '全人發展', ex: 'Extracurricular activities are vital for students’ holistic personal development.' },
+      { theme: 'Social Issues', en: 'bridge the digital divide', cn: '彌合數碼鴻溝', ex: 'Community workshops can help senior citizens bridge the digital divide in a cashless city.' },
+      { theme: 'Social Issues', en: 'superficial validation', cn: '膚淺的認同感', ex: 'Chasing likes online can make teenagers overly dependent on superficial validation.' },
+      { theme: 'Environment & Sustainability', en: 'curb single-use plastics', cn: '遏制一次性塑料使用', ex: 'Incentivizing reusable lunchboxes is a practical step to curb single-use plastics.' },
+      { theme: 'Culture & Hong Kong Heritage', en: 'preserve intangible heritage', cn: '保護非物質文化遺產', ex: 'Revitalizing traditional Dai Pai Dong stalls helps preserve Hong Kong’s intangible heritage.' }
+    ];
+
+    /* =========================================================================
+       3. STATE & STORAGE MANAGEMENT
+    ========================================================================= */
+    const STORAGE_KEY = 'dse_speaking_master_2028_v1';
+
+    let state = {
+      theme: 'dark',
+      examDate: '2028-03-15T09:00',
+      targetGrade: '5**',
+      apiKey: '',
+      ttsAccent: 'en-GB',
+      ttsRate: 0.95,
+      giSessions: 0,
+      irDrills: 0,
+      domainScores: [5.0, 5.0, 4.8, 5.2],
+      history: [
+        { date: '示範記錄', part: 'GI 10+8', topic: 'AI Tutors in Secondary Schools', level: 'Level 5', score: '20/28' }
+      ],
+      savedVocab: [
+        { en: 'double-edged sword', cn: '雙刃劍（有利有弊的事物）', ex: 'AI is a double-edged sword in secondary education.' },
+        { en: 'strike a pragmatic balance', cn: '取得務實的平衡', ex: 'Schools must strike a pragmatic balance between innovation and ethics.' },
+        { en: 'weigh in on this', cn: '對此發表意見', ex: 'Jason, would you like to weigh in on this proposal?' }
+      ],
+      customPapers: []
+    };
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          state = { ...state, ...JSON.parse(raw) };
+        }
+      } catch (e) {}
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      refreshAllMetrics();
+    }
+
+    /* =========================================================================
+       4. 2028 COUNTDOWN ENGINE & ROADMAP
+    ========================================================================= */
+    function update2028Countdown() {
+      const target = new Date(state.examDate).getTime();
+      const now = Date.now();
+      const diff = Math.max(0, target - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / 1000 / 60) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(3, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+      document.getElementById('topbar-days-pill').textContent = `${days} 天`;
+
+      // Update Roadmap Phase Highlight based on days left
+      const badge = document.getElementById('roadmap-status-badge');
+      if (days > 270) {
+        badge.textContent = '當前階段：Phase I 詞彙與句型築基期';
+      } else if (days > 90) {
+        badge.textContent = '當前階段：Phase II 題型與思辨突破期';
+      } else {
+        badge.textContent = '當前階段：Phase III 全真計時衝刺期';
+      }
+    }
+
+    /* =========================================================================
+       5. THEME, NAVIGATION, TOASTS & SETTINGS
+    ========================================================================= */
+    function applyTheme() {
+      const htmlEl = document.documentElement;
+      const btn = document.getElementById('theme-toggle-btn');
+      if (state.theme === 'dark') {
+        htmlEl.classList.add('dark');
+        btn.innerHTML = `<i class="fa-solid fa-sun"></i>`;
+      } else {
+        htmlEl.classList.remove('dark');
+        btn.innerHTML = `<i class="fa-solid fa-moon"></i>`;
+      }
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveAppState();
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.toggle('hidden');
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'nav-item w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-left text-sm font-semibold transition-all bg-champagne-400/15 text-champagne-300 border border-champagne-400/30';
+        } else {
+          btn.className = 'nav-item w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-left text-sm font-medium opacity-80 hover:opacity-100 hover:bg-white/5 transition-all';
+        }
+      });
+
+      if (window.innerWidth < 1024) {
+        document.getElementById('sidebar').classList.add('-translate-x-full');
+        document.getElementById('sidebar-backdrop').classList.add('hidden');
+      }
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const styles = {
+        info: 'border-champagne-400/40 text-champagne-300',
+        success: 'border-emerald-400/40 text-emerald-300',
+        warning: 'border-amber-400/40 text-amber-300',
+        error: 'border-rose-400/40 text-rose-300'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto glass-card px-4 py-3 rounded-2xl text-xs font-semibold flex items-center gap-2.5 shadow-xl ${styles[type] || styles.info}`;
+      el.innerHTML = `<i class="fa-solid fa-circle-info"></i><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3400);
+    }
+
+    function openSettingsModal() {
+      document.getElementById('set-exam-date').value = state.examDate;
+      document.getElementById('set-target-grade').value = state.targetGrade;
+      document.getElementById('set-api-key').value = state.apiKey;
+      document.getElementById('set-tts-accent').value = state.ttsAccent;
+      document.getElementById('set-tts-rate').value = String(state.ttsRate);
+      document.getElementById('settings-modal').classList.remove('hidden');
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settings-modal').classList.add('hidden');
+    }
+
+    function saveSettings() {
+      state.examDate = document.getElementById('set-exam-date').value || '2028-03-15T09:00';
+      state.targetGrade = document.getElementById('set-target-grade').value;
+      state.apiKey = document.getElementById('set-api-key').value.trim();
+      state.ttsAccent = document.getElementById('set-tts-accent').value;
+      state.ttsRate = parseFloat(document.getElementById('set-tts-rate').value) || 0.95;
+      saveAppState();
+      update2028Countdown();
+      closeSettingsModal();
+      showToast('2028 備考目標與系統設定已儲存！', 'success');
+    }
+
+    function exportProgressJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `DSE_Speaking_2028_Backup_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('備戰進度已匯出為 JSON 檔案！', 'success');
+    }
+
+    /* =========================================================================
+       6. METRICS, RADAR CHART & AUDIO UTILITIES
+    ========================================================================= */
+    function scoreToLevel(total) {
+      if (total >= 26) return 'Level 5**';
+      if (total >= 23) return 'Level 5*';
+      if (total >= 19) return 'Level 5';
+      if (total >= 15) return 'Level 4';
+      if (total >= 11) return 'Level 3';
+      return 'Level 2';
+    }
+
+    function refreshAllMetrics() {
+      document.getElementById('topbar-target-grade').textContent = state.targetGrade;
+      document.getElementById('hero-target-grade-text').textContent = `Level ${state.targetGrade}`;
+      const dt = new Date(state.examDate);
+      document.getElementById('hero-target-date-label').textContent =
+        `${dt.getFullYear()}年${dt.getMonth() + 1}月${dt.getDate()}日 ${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}`;
+
+      document.getElementById('kpi-gi-count').textContent = state.giSessions;
+      document.getElementById('kpi-ir-count').textContent = state.irDrills;
+      document.getElementById('kpi-vocab-count').textContent = state.savedVocab.length;
+
+      const d = state.domainScores;
+      const sum = d.reduce((a, b) => a + b, 0);
+      document.getElementById('kpi-predicted-level').textContent = scoreToLevel(sum);
+      document.getElementById('kpi-total-marks').textContent = `(${sum.toFixed(1)}/28)`;
+
+      // Update Radar SVG coordinates (Center 140,140; Max radius 112)
+      const r0 = (d[0] / 7) * 112;
+      const r1 = (d[1] / 7) * 112;
+      const r2 = (d[2] / 7) * 112;
+      const r3 = (d[3] / 7) * 112;
+
+      const p0 = [140, 140 - r0];
+      const p1 = [140 + r1, 140];
+      const p2 = [140, 140 + r2];
+      const p3 = [140 - r3, 140];
+
+      document.getElementById('radar-user-polygon').setAttribute('points', `${p0.join(',')} ${p1.join(',')} ${p2.join(',')} ${p3.join(',')}`);
+      [p0, p1, p2, p3].forEach((pt, idx) => {
+        document.getElementById(`radar-dot-${idx}`).setAttribute('cx', pt[0]);
+        document.getElementById(`radar-dot-${idx}`).setAttribute('cy', pt[1]);
+        document.getElementById(`bar-val-${idx}`).textContent = `${d[idx].toFixed(1)} / 7`;
+        document.getElementById(`bar-fill-${idx}`).style.width = `${(d[idx] / 7) * 100}%`;
+      });
+
+      // History list
+      const histBox = document.getElementById('dashboard-history-list');
+      if (state.history.length === 0) {
+        histBox.innerHTML = `<div class="text-xs opacity-50 text-center py-4">暫無練習記錄，立即開始首場模擬！</div>`;
+      } else {
+        histBox.innerHTML = state.history.slice(0, 6).map(h => `
+          <div class="p-3 rounded-2xl bg-black/25 border border-white/10 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-champagne-400/20 text-champagne-400">${h.part}</span>
+                <span class="text-[10px] opacity-55">${h.date}</span>
+              </div>
+              <div class="text-xs font-bold truncate mt-1">${h.topic}</div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-xs font-extrabold text-champagne-400">${h.level}</div>
+              <div class="font-mono text-[10px] opacity-65 tabular-nums">${h.score}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function clearHistory() {
+      state.history = [];
+      saveAppState();
+      showToast('練習記錄已清除。', 'info');
+    }
+
+    async function playChime() {
+      try {
+        await Tone.start();
+        const synth = new Tone.Synth().toDestination();
+        synth.triggerAttackRelease('E5', '8n');
+        setTimeout(() => synth.triggerAttackRelease('B5', '4n'), 180);
+      } catch (e) {}
+    }
+
+    function speakText(text, voiceOffset = 0, onEndCallback = null) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utt = new SpeechSynthesisUtterance(text);
+      utt.lang = state.ttsAccent || 'en-GB';
+      utt.rate = state.ttsRate || 0.95;
+      const voices = window.speechSynthesis.getVoices().filter(v => v.lang.startsWith('en'));
+      if (voices.length > 0) {
+        utt.voice = voices[voiceOffset % voices.length];
+      }
+      if (onEndCallback) utt.onend = onEndCallback;
+      window.speechSynthesis.speak(utt);
+    }
+
+    /* =========================================================================
+       7. GEMINI API CLIENT (WITH SMART OFFLINE FALLBACK)
+    ========================================================================= */
+    async function callGeminiAPI(prompt, systemInstruction, schema = null) {
+      if (!state.apiKey) {
+        throw new Error('NO_API_KEY');
+      }
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+      const body = {
+        contents: [{ parts: [{ text: prompt }] }],
+        systemInstruction: { parts: [{ text: systemInstruction }] }
+      };
+      if (schema) {
+        body.generationConfig = {
+          responseMimeType: 'application/json',
+          responseSchema: schema
+        };
+      }
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) throw new Error(`API_ERROR_${res.status}`);
+      const json = await res.json();
+      const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) throw new Error('EMPTY_RESPONSE');
+      return schema ? JSON.parse(text) : text;
+    }
+
+    /* =========================================================================
+       8. QUESTION BANK MODULE
+    ========================================================================= */
+    let currentPaper = HKEAA_PAPERS[0];
+    let currentThemeFilter = 'All';
+
+    function getAllPapers() {
+      return [...state.customPapers, ...HKEAA_PAPERS];
+    }
+
+    function renderPaperGrid() {
+      const grid = document.getElementById('qbank-cards-grid');
+      const query = (document.getElementById('qbank-search')?.value || '').toLowerCase();
+      const list = getAllPapers().filter(p => {
+        const matchTheme = currentThemeFilter === 'All' || p.theme === currentThemeFilter;
+        const matchQuery = !query || p.title.toLowerCase().includes(query) || p.stimulus.toLowerCase().includes(query);
+        return matchTheme && matchQuery;
+      });
+
+      grid.innerHTML = list.map(p => `
+        <div class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-champagne-400/15 text-champagne-400 text-xs font-bold">${p.theme}</span>
+              <span class="font-mono text-[11px] opacity-55">HKDSE PAPER 4</span>
+            </div>
+            <h3 class="font-display text-xl font-bold">${p.title}</h3>
+            <div class="p-3.5 rounded-2xl bg-black/25 border border-white/10 text-xs leading-relaxed opacity-85">${p.stimulus}</div>
+            <div>
+              <div class="text-[11px] font-bold uppercase text-champagne-400 mb-1">Part A: Group Interaction Bullets</div>
+              <ul class="list-disc pl-5 space-y-1 text-xs opacity-85">
+                ${p.bullets.map(b => `<li>${b}</li>`).join('')}
+              </ul>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold uppercase text-emerald-400 mb-1">Part B: Tiered Individual Response Prompts</div>
+              <div class="space-y-1 text-xs opacity-80">
+                ${p.ir.map(item => `<div><span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/10 mr-1.5">${item.tier}</span>${item.q}</div>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-white/10 flex flex-wrap gap-2.5">
+            <button onclick="loadPaperIntoGI('${p.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-champagne-400 text-obsidian-950 font-bold text-xs hover:brightness-110 transition">
+              <i class="fa-solid fa-users mr-1"></i> 送入小組模擬 (Practice GI)
+            </button>
+            <button onclick="loadPaperIntoIR('${p.id}')" class="flex-1 py-2.5 px-3 rounded-xl border border-champagne-400/40 bg-champagne-400/10 text-champagne-400 font-bold text-xs hover:bg-champagne-400/20 transition">
+              <i class="fa-solid fa-microphone mr-1"></i> 送入個人短講 (Practice IR)
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterPaperTheme(theme) {
+      currentThemeFilter = theme;
+      document.querySelectorAll('.paper-pill').forEach(btn => {
+        btn.className = btn.dataset.theme === theme
+          ? 'paper-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-champagne-400 text-obsidian-950'
+          : 'paper-pill px-3.5 py-2 rounded-xl text-xs font-semibold glass-card opacity-80 hover:opacity-100';
+      });
+      renderPaperGrid();
+    }
+
+    function syncPaperToWorkspace(paper) {
+      currentPaper = paper;
+      document.getElementById('sidebar-current-paper').textContent = paper.title;
+      document.getElementById('gi-header-topic').textContent = `當前試卷：${paper.title}`;
+      document.getElementById('gi-paper-theme-tag').textContent = paper.theme;
+      document.getElementById('gi-paper-stimulus').innerHTML = paper.stimulus;
+      document.getElementById('gi-paper-bullets').innerHTML = paper.bullets.map(b => `<li>${b}</li>`).join('');
+      document.getElementById('grader-topic-input').value = paper.title;
+    }
+
+    function loadPaperIntoGI(id) {
+      const found = getAllPapers().find(p => p.id === id);
+      if (!found) return;
+      syncPaperToWorkspace(found);
+      giChatMessages = [];
+      switchGIStage('prep');
+      switchTab('gi');
+      showToast(`已載入《${found.title}》至小組討論模擬室`, 'success');
+    }
+
+    function loadPaperIntoIR(id) {
+      const found = getAllPapers().find(p => p.id === id);
+      if (!found) return;
+      syncPaperToWorkspace(found);
+      const qObj = found.ir[found.ir.length - 1];
+      document.getElementById('ir-tier-badge').textContent = `${qObj.tier} • 個人短講題`;
+      document.getElementById('ir-prompt-text').textContent = `“${qObj.q}”`;
+      document.getElementById('ir-paper-ref').textContent = `所屬試卷：${found.title}`;
+      switchTab('ir');
+      showToast(`已載入《${found.title}》至個人短講實驗室`, 'success');
+    }
+
+    async function generateNewPaper() {
+      const theme = document.getElementById('qbank-ai-theme').value;
+      const btn = document.getElementById('btn-ai-new-paper');
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> 正在擬題...`;
+
+      try {
+        const schema = {
+          type: 'OBJECT',
+          properties: {
+            title: { type: 'STRING' },
+            stimulus: { type: 'STRING' },
+            bullets: { type: 'ARRAY', items: { type: 'STRING' } },
+            ir: {
+              type: 'ARRAY',
+              items: {
+                type: 'OBJECT',
+                properties: {
+                  tier: { type: 'STRING' },
+                  q: { type: 'STRING' }
+                },
+                required: ['tier', 'q']
+              }
+            }
+          },
+          required: ['title', 'stimulus', 'bullets', 'ir']
+        };
+        const data = await callGeminiAPI(
+          `Create an authentic HKDSE Paper 4 exam prompt in Hong Kong context on theme "${theme}" with 3 GI bullets and 4 IR questions (tiers: Level 2–3, Level 4, Level 5, Level 5**).`,
+          'You are an HKEAA HKDSE Paper 4 exam paper setter.',
+          schema
+        );
+        state.customPapers.unshift({ id: 'cp_' + Date.now(), theme, ...data });
+        saveAppState();
+        renderPaperGrid();
+        showToast('AI 已生成全新考評局風格試卷！', 'success');
+      } catch (e) {
+        // Smart Offline Fallback Generator
+        const fallbackPaper = {
+          id: 'cp_' + Date.now(),
+          theme,
+          title: `Smart Campus & ${theme} Initiative in Hong Kong`,
+          stimulus: `<strong>Hong Kong Secondary Education Review</strong><br>As Hong Kong accelerates policy reforms in ${theme}, local secondary schools are debating how to balance student workload, digital innovation, and equitable resource allocation across districts.`,
+          bullets: [
+            `the opportunities this ${theme} trend brings to Hong Kong youth`,
+            'the potential challenges and unintended side effects',
+            'how schools and the community can collaborate effectively'
+          ],
+          ir: [
+            { tier: 'Level 2–3', q: `How does ${theme} affect your daily life as a secondary student?` },
+            { tier: 'Level 4', q: `What is the biggest challenge Hong Kong faces regarding ${theme}?` },
+            { tier: 'Level 5', q: `Do you think schools are doing enough to prepare students for ${theme}?` },
+            { tier: 'Level 5**', q: `How can Hong Kong strike a balance between rapid progress and human well-being in ${theme}?` }
+          ]
+        };
+        state.customPapers.unshift(fallbackPaper);
+        saveAppState();
+        renderPaperGrid();
+        showToast(state.apiKey ? 'API 連線異常，已啟用離線智能擬題引擎生成試卷。' : '未設定 API Key，已使用離線智能引擎生成試卷（可在設定填入 Key 啟用 Gemini）。', 'info');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> AI 考評局風格出題器`;
+      }
+    }
+
+    /* =========================================================================
+       9. GROUP INTERACTION (10+8 STUDIO)
+    ========================================================================= */
+    let prepSec = 600;
+    let prepTimer = null;
+    let discussSec = 480;
+    let discussTimer = null;
+    let giChatMessages = [];
+    let giUserTurnCount = 0;
+    let giSpeechRec = null;
+
+    function fmtTime(s) {
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function togglePrepClock() {
+      const btn = document.getElementById('btn-prep-toggle');
+      if (prepTimer) {
+        clearInterval(prepTimer);
+        prepTimer = null;
+        btn.innerHTML = `<i class="fa-solid fa-play mr-1"></i> 繼續`;
+      } else {
+        btn.innerHTML = `<i class="fa-solid fa-pause mr-1"></i> 暫停`;
+        prepTimer = setInterval(() => {
+          if (prepSec > 0) {
+            prepSec--;
+            document.getElementById('gi-prep-clock').textContent = fmtTime(prepSec);
+          } else {
+            clearInterval(prepTimer);
+            prepTimer = null;
+            playChime();
+            showToast('10 分鐘準備時間結束！自動進入 8 分鐘小組討論。', 'warning');
+            switchGIStage('discuss');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetPrepClock() {
+      clearInterval(prepTimer);
+      prepTimer = null;
+      prepSec = 600;
+      document.getElementById('gi-prep-clock').textContent = '10:00';
+      document.getElementById('btn-prep-toggle').innerHTML = `<i class="fa-solid fa-play mr-1"></i> 開始計時`;
+    }
+
+    async function generateAINoteCard() {
+      const btn = document.getElementById('btn-ai-notecard');
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> 腦暴中...`;
+      try {
+        const schema = {
+          type: 'OBJECT',
+          properties: {
+            stance: { type: 'STRING' },
+            p1: { type: 'STRING' },
+            p2: { type: 'STRING' },
+            p3: { type: 'STRING' },
+            lexicon: { type: 'STRING' }
+          },
+          required: ['stance', 'p1', 'p2', 'p3', 'lexicon']
+        };
+        const res = await callGeminiAPI(
+          `Generate concise keyword bullet outlines (NOT full sentences) for a 10-min HKDSE Paper 4 note card on "${currentPaper.title}" covering bullets: ${currentPaper.bullets.join('; ')}.`,
+          'You are an HKDSE 5** oral coach.',
+          schema
+        );
+        document.getElementById('nc-stance').value = res.stance;
+        document.getElementById('nc-p1').value = res.p1;
+        document.getElementById('nc-p2').value = res.p2;
+        document.getElementById('nc-p3').value = res.p3;
+        document.getElementById('nc-lexicon').value = res.lexicon;
+        showToast('AI 10 分鐘關鍵詞大綱已生成！', 'success');
+      } catch (e) {
+        document.getElementById('nc-stance').value = `Greet group -> Contextualize "${currentPaper.title}" in HK -> Invite views on Point 1`;
+        document.getElementById('nc-p1').value = `• Core benefit: efficiency & accessibility\n• HK Student example: DSE exam prep`;
+        document.getElementById('nc-p2').value = `• Key concern: over-reliance / inequality\n• Stakeholder impact: teachers & parents`;
+        document.getElementById('nc-p3').value = `• Compromise: clear school guidelines + training\n• Consensus: balanced adoption`;
+        document.getElementById('nc-lexicon').value = `double-edged sword, strike a pragmatic balance, foster critical thinking, holistic development`;
+        showToast('已生成結構化關鍵詞筆記範本！', 'info');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> AI 10分鐘腦暴大綱`;
+      }
+    }
+
+    function switchGIStage(stage) {
+      if (stage === 'prep') {
+        document.getElementById('gi-stage-prep').classList.remove('hidden');
+        document.getElementById('gi-stage-discuss').classList.add('hidden');
+        document.getElementById('btn-gi-stage-prep').className = 'px-4 py-2.5 rounded-xl text-xs font-bold bg-champagne-400 text-obsidian-950 transition';
+        document.getElementById('btn-gi-stage-discuss').className = 'px-4 py-2.5 rounded-xl text-xs font-bold border border-champagne-400/30 opacity-80 hover:opacity-100 transition';
+        clearInterval(discussTimer);
+        discussTimer = null;
+      } else {
+        clearInterval(prepTimer);
+        prepTimer = null;
+        document.getElementById('gi-stage-prep').classList.add('hidden');
+        document.getElementById('gi-stage-discuss').classList.remove('hidden');
+        document.getElementById('btn-gi-stage-discuss').className = 'px-4 py-2.5 rounded-xl text-xs font-bold bg-champagne-400 text-obsidian-950 transition';
+        document.getElementById('btn-gi-stage-prep').className = 'px-4 py-2.5 rounded-xl text-xs font-bold border border-champagne-400/30 opacity-80 hover:opacity-100 transition';
+
+        // Sync Desk Note Card
+        const desk = document.getElementById('gi-desk-notecard');
+        const notes = [
+          { t: '1. Opening & Context', v: document.getElementById('nc-stance').value },
+          { t: '2. Point 1', v: document.getElementById('nc-p1').value },
+          { t: '3. Point 2', v: document.getElementById('nc-p2').value },
+          { t: '4. Point 3 / Consensus', v: document.getElementById('nc-p3').value },
+          { t: '5. 5** Lexicon', v: document.getElementById('nc-lexicon').value },
+          { t: 'Exam Bullet Points', v: currentPaper.bullets.map(b => `• ${b}`).join('\n') }
+        ];
+        desk.innerHTML = notes.map(n => `
+          <div class="p-3 rounded-xl bg-black/25 border border-white/10">
+            <div class="font-bold text-champagne-400 text-[11px] uppercase">${n.t}</div>
+            <div class="opacity-85 whitespace-pre-line mt-1">${n.v.trim() || '<span class="opacity-45 italic">未填寫筆記</span>'}</div>
+          </div>
+        `).join('');
+
+        if (giChatMessages.length === 0) {
+          initGIDiscussion();
+        }
+      }
+    }
+
+    function initGIDiscussion() {
+      discussSec = 480;
+      giUserTurnCount = 0;
+      document.getElementById('gi-user-turns-badge').textContent = '已發言：0 次';
+      document.getElementById('gi-discuss-clock').textContent = '08:00';
+      document.getElementById('gi-transcript-feed').innerHTML = '';
+      toggleDiscussClock(true);
+
+      addGIMessage('考官 Examiner', 'Your 8-minute Group Interaction begins now. You may start whenever you are ready.', 'system');
+      setTimeout(() => {
+        const opening = `Good morning everyone! Today we are discussing "${currentPaper.title}". To kick things off, shall we examine ${currentPaper.bullets[0]}? From my perspective, this directly impacts senior secondary students in Hong Kong.`;
+        addGIMessage('Chloe Chan (A)', opening, 'chloe');
+      }, 700);
+    }
+
+    function toggleDiscussClock(forceStart = false) {
+      const btn = document.getElementById('btn-discuss-toggle');
+      if (discussTimer && !forceStart) {
+        clearInterval(discussTimer);
+        discussTimer = null;
+        btn.innerHTML = `<i class="fa-solid fa-play mr-1"></i> 繼續`;
+      } else {
+        clearInterval(discussTimer);
+        btn.innerHTML = `<i class="fa-solid fa-pause mr-1"></i> 暫停`;
+        discussTimer = setInterval(() => {
+          if (discussSec > 0) {
+            discussSec--;
+            document.getElementById('gi-discuss-clock').textContent = fmtTime(discussSec);
+            if (discussSec === 60) {
+              document.getElementById('gi-discuss-clock').classList.replace('text-emerald-400', 'text-amber-400');
+              showToast('距離討論結束尚餘 1 分鐘！請準備總結並達成共識。', 'warning');
+            }
+          } else {
+            clearInterval(discussTimer);
+            discussTimer = null;
+            playChime();
+            showToast('8 分鐘討論時間到！點擊右上角「送交考評局大綱評分」。', 'warning');
+          }
+        }, 1000);
+      }
+    }
+
+    function setActiveWave(role) {
+      ['chloe', 'marcus', 'jason'].forEach(r => {
+        document.getElementById(`wave-${r}`)?.classList.remove('wave-active');
+        document.getElementById(`avatar-${r}`)?.classList.remove('border-champagne-400');
+      });
+      if (role && ['chloe', 'marcus', 'jason'].includes(role)) {
+        document.getElementById(`wave-${role}`)?.classList.add('wave-active');
+        document.getElementById(`avatar-${role}`)?.classList.add('border-champagne-400');
+      }
+    }
+
+    function addGIMessage(sender, text, role) {
+      giChatMessages.push({ sender, text, role });
+      const feed = document.getElementById('gi-transcript-feed');
+      const div = document.createElement('div');
+
+      if (role === 'system') {
+        div.className = 'text-center text-xs italic opacity-65 py-1';
+        div.textContent = text;
+      } else if (role === 'user') {
+        div.className = 'ml-auto max-w-[85%] rounded-2xl p-3.5 bg-champagne-400 text-obsidian-950 shadow';
+        div.innerHTML = `<div class="text-[11px] font-extrabold mb-1">${sender}</div><p class="text-xs sm:text-sm font-medium leading-relaxed">${text}</p>`;
+      } else {
+        div.className = 'max-w-[85%] rounded-2xl p-3.5 bg-black/35 border border-white/15';
+        div.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-[11px] font-bold text-champagne-400">${sender}</span>
+            <button onclick="speakText(\`${text.replace(/`/g, "'")}\`, ${role === 'chloe' ? 0 : role === 'marcus' ? 1 : 2})" class="text-[11px] opacity-65 hover:opacity-100"><i class="fa-solid fa-volume-high"></i></button>
+          </div>
+          <p class="text-xs sm:text-sm leading-relaxed opacity-90">${text}</p>
+        `;
+      }
+      feed.appendChild(div);
+      feed.scrollTop = feed.scrollHeight;
+
+      if (role !== 'user' && role !== 'system') {
+        setActiveWave(role);
+        if (document.getElementById('gi-tts-enabled').checked) {
+          speakText(text, role === 'chloe' ? 0 : role === 'marcus' ? 1 : 2, () => setActiveWave(null));
+        } else {
+          setTimeout(() => setActiveWave(null), 2200);
+        }
+      }
+    }
+
+    function detectInteractionStrategies(text) {
+      const lower = text.toLowerCase();
+      if (/building on|agree with|resonates|add to/i.test(lower)) {
+        const b = document.getElementById('badge-build');
+        b.className = 'px-2.5 py-1 rounded-full bg-indigo-500/25 border border-indigo-400 text-indigo-300 font-bold';
+      }
+      if (/jason|candidate c|quiet|your take|weigh in/i.test(lower)) {
+        const b = document.getElementById('badge-jason');
+        b.className = 'px-2.5 py-1 rounded-full bg-emerald-500/25 border border-emerald-400 text-emerald-300 font-bold';
+        showToast('獲得 5** 溝通策略加分：主動邀請沉默組員 Jason！', 'success');
+      }
+      if (/however|another angle|valid concern|different stance|on the other hand/i.test(lower)) {
+        const b = document.getElementById('badge-contrast');
+        b.className = 'px-2.5 py-1 rounded-full bg-rose-500/25 border border-rose-400 text-rose-300 font-bold';
+      }
+      if (/move on|wrap up|summarize|consensus|time is ticking/i.test(lower)) {
+        const b = document.getElementById('badge-summary');
+        b.className = 'px-2.5 py-1 rounded-full bg-champagne-400/25 border border-champagne-400 text-champagne-300 font-bold';
+      }
+    }
+
+    async function sendGIUserMessage() {
+      const box = document.getElementById('gi-input-box');
+      const text = box.value.trim();
+      if (!text) return;
+      box.value = '';
+      giUserTurnCount++;
+      document.getElementById('gi-user-turns-badge').textContent = `已發言：${giUserTurnCount} 次`;
+      addGIMessage('You (Candidate D)', text, 'user');
+      detectInteractionStrategies(text);
+
+      const invitedJason = /jason|candidate c|quiet|your take|weigh in/i.test(text);
+      await triggerAIPeerResponse(invitedJason);
+    }
+
+    async function triggerAIPeerResponse(forceJason = false) {
+      const ind = document.getElementById('gi-turn-indicator');
+      ind.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin text-champagne-400 mr-1"></i> 組員正在回應...`;
+
+      try {
+        const schema = {
+          type: 'OBJECT',
+          properties: {
+            role: { type: 'STRING', enum: ['chloe', 'marcus', 'jason'] },
+            name: { type: 'STRING' },
+            reply: { type: 'STRING' }
+          },
+          required: ['role', 'name', 'reply']
+        };
+        const historyStr = giChatMessages.slice(-5).map(m => `${m.sender}: ${m.text}`).join('\n');
+        const directive = forceJason
+          ? 'Respond AS Jason Lau (Candidate C, shy and hesitant): thank Candidate D for inviting you, then give a clear 45-word point.'
+          : 'Respond as either Chloe Chan (A) or Marcus Wong (B) in 45-60 words, directly referencing the previous speaker.';
+        const res = await callGeminiAPI(
+          `HKDSE Paper 4 GI Topic: "${currentPaper.title}". Recent dialogue:\n${historyStr}\n${directive}`,
+          'You simulate authentic HKDSE Paper 4 candidates.',
+          schema
+        );
+        addGIMessage(res.name, res.reply, res.role);
+      } catch (e) {
+        if (forceJason) {
+          addGIMessage('Jason Lau (C)', 'Oh, thank you for inviting me! Actually, I agree that we need a balanced approach. In my opinion, schools should also listen to students’ feedback before implementing strict rules.', 'jason');
+        } else {
+          const isMarcus = giChatMessages.length % 2 === 1;
+          if (isMarcus) {
+            addGIMessage('Marcus Wong (B)', `I see your point, yet playing devil’s advocate, wouldn’t implementing this create extra pressure on Hong Kong schools? We shouldn’t overlook practical constraints.`, 'marcus');
+          } else {
+            addGIMessage('Chloe Chan (A)', `Building on what was just shared, I think looking at ${currentPaper.bullets[1]} will help us find a middle ground. What do the rest of you think?`, 'chloe');
+          }
+        }
+      } finally {
+        ind.textContent = '請輸入或點擊麥克風插話發言';
+      }
+    }
+
+    function toggleGIFormulaDrawer() {
+      document.getElementById('gi-formula-drawer').classList.toggle('hidden');
+    }
+
+    function insertGIPhrase(str) {
+      const box = document.getElementById('gi-input-box');
+      box.value = (box.value ? box.value + ' ' : '') + str;
+      box.focus();
+    }
+
+    function toggleGIMic() {
+      const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!Rec) {
+        showToast('目前瀏覽器不支援語音轉文字，建議使用 Chrome 或手動輸入。', 'warning');
+        return;
+      }
+      if (giSpeechRec) {
+        giSpeechRec.stop();
+        giSpeechRec = null;
+        return;
+      }
+      giSpeechRec = new Rec();
+      giSpeechRec.lang = 'en-US';
+      giSpeechRec.onstart = () => {
+        document.getElementById('gi-mic-text').textContent = '聆聽中...';
+      };
+      giSpeechRec.onresult = e => {
+        const txt = e.results[0][0].transcript;
+        const box = document.getElementById('gi-input-box');
+        box.value = (box.value ? box.value + ' ' : '') + txt;
+      };
+      giSpeechRec.onend = () => {
+        giSpeechRec = null;
+        document.getElementById('gi-mic-text').textContent = '語音輸入';
+      };
+      giSpeechRec.start();
+    }
+
+    function submitGIToGrader() {
+      clearInterval(discussTimer);
+      discussTimer = null;
+      const userMsgs = giChatMessages.filter(m => m.role === 'user');
+      if (userMsgs.length === 0) {
+        showToast('請先在討論中至少發言一次再送交評分！', 'warning');
+        return;
+      }
+      document.getElementById('grader-part-select').value = 'Group Interaction (Part A)';
+      document.getElementById('grader-topic-input').value = currentPaper.title;
+      document.getElementById('grader-transcript-input').value = giChatMessages.map(m => `${m.sender}: ${m.text}`).join('\n');
+      switchTab('grader');
+      evaluateWithRubric();
+    }
+
+    /* =========================================================================
+       10. INDIVIDUAL RESPONSE (1-MINUTE STUDIO)
+    ========================================================================= */
+    let irSec = 60;
+    let irTimer = null;
+    let irRecorder = null;
+    let irChunks = [];
+    let irAudioCtx = null;
+    let irAnimFrame = null;
+
+    function pickRandomIRQuestion() {
+      const tierFilter = document.getElementById('ir-filter-tier').value;
+      const candidates = [];
+      getAllPapers().forEach(p => {
+        p.ir.forEach(item => {
+          if (tierFilter === 'All' || item.tier === tierFilter) {
+            candidates.push({ ...item, paperTitle: p.title });
+          }
+        });
+      });
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)] || { tier: 'Level 5**', q: currentPaper.ir[3].q, paperTitle: currentPaper.title };
+      document.getElementById('ir-tier-badge').textContent = `${chosen.tier} • 個人短講題`;
+      document.getElementById('ir-prompt-text').textContent = `“${chosen.q}”`;
+      document.getElementById('ir-paper-ref').textContent = `所屬試卷：${chosen.paperTitle}`;
+      document.getElementById('ir-model-card').classList.add('hidden');
+      resetIRTimer();
+    }
+
+    function resetIRTimer() {
+      clearInterval(irTimer);
+      irTimer = null;
+      irSec = 60;
+      document.getElementById('ir-clock-text').textContent = '01:00';
+      document.getElementById('ir-clock-status').textContent = 'Ready';
+      document.getElementById('ir-ring-progress').style.strokeDashoffset = '0';
+    }
+
+    async function startIRSession() {
+      if (irTimer) return;
+      resetIRTimer();
+      document.getElementById('ir-clock-status').textContent = 'Recording...';
+      document.getElementById('ir-playback-panel').classList.add('hidden');
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        irChunks = [];
+        irRecorder = new MediaRecorder(stream);
+        irRecorder.ondataavailable = e => { if (e.data.size > 0) irChunks.push(e.data); };
+        irRecorder.onstop = () => {
+          const blob = new Blob(irChunks, { type: 'audio/webm' });
+          document.getElementById('ir-audio-el').src = URL.createObjectURL(blob);
+          document.getElementById('ir-playback-panel').classList.remove('hidden');
+          stream.getTracks().forEach(t => t.stop());
+          cancelAnimationFrame(irAnimFrame);
+        };
+        irRecorder.start();
+
+        // Live Audio Visualizer on Canvas
+        irAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const src = irAudioCtx.createMediaStreamSource(stream);
+        const analyser = irAudioCtx.createAnalyser();
+        analyser.fftSize = 64;
+        src.connect(analyser);
+        const dataArr = new Uint8Array(analyser.frequencyBinCount);
+        const canvas = document.getElementById('ir-visualizer-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function drawWave() {
+          irAnimFrame = requestAnimationFrame(drawWave);
+          analyser.getByteFrequencyData(dataArr);
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          const barW = (canvas.width / dataArr.length) * 1.5;
+          let x = 0;
+          for (let i = 0; i < dataArr.length; i++) {
+            const h = (dataArr[i] / 255) * canvas.height;
+            ctx.fillStyle = '#D4AF37';
+            ctx.fillRect(x, canvas.height - h, barW - 2, h);
+            x += barW;
+          }
+        }
+        drawWave();
+      } catch (e) {
+        showToast('未偵測到麥克風權限，已啟動計時與文字演練模式。', 'info');
+      }
+
+      const circumference = 326.72;
+      irTimer = setInterval(() => {
+        if (irSec > 0) {
+          irSec--;
+          document.getElementById('ir-clock-text').textContent = fmtTime(irSec);
+          document.getElementById('ir-ring-progress').style.strokeDashoffset = (circumference * (1 - irSec / 60)).toFixed(2);
+          if (irSec === 15) {
+            playChime();
+            document.getElementById('ir-clock-status').textContent = '15s Left!';
+            showToast('尚餘 15 秒，請準備收尾總結！', 'warning');
+          }
+        } else {
+          stopIRSession();
+          playChime();
+          showToast('60 秒個人短講完成！可回放錄音或送交 AI 評分。', 'success');
+        }
+      }, 1000);
+    }
+
+    function stopIRSession() {
+      clearInterval(irTimer);
+      irTimer = null;
+      document.getElementById('ir-clock-status').textContent = 'Finished';
+      if (irRecorder && irRecorder.state !== 'inactive') {
+        irRecorder.stop();
+      }
+    }
+
+    function compilePREPToTranscript() {
+      const parts = [
+        document.getElementById('prep-p').value.trim(),
+        document.getElementById('prep-r1').value.trim(),
+        document.getElementById('prep-r2').value.trim(),
+        document.getElementById('prep-end').value.trim()
+      ].filter(Boolean);
+      if (parts.length === 0) {
+        showToast('請先在上方 PREP 欄位填寫論點關鍵句！', 'warning');
+        return;
+      }
+      document.getElementById('ir-transcript-textarea').value = parts.join(' ');
+      updateIRWords();
+      showToast('已合成結構化 1 分鐘短講草稿！', 'success');
+    }
+
+    function updateIRWords() {
+      const txt = document.getElementById('ir-transcript-textarea').value.trim();
+      const count = txt ? txt.split(/\s+/).length : 0;
+      document.getElementById('ir-words-counter').textContent = `${count} words (理想語速: 115–145 words)`;
+    }
+
+    async function generateIRModelAnswer() {
+      const q = document.getElementById('ir-prompt-text').textContent;
+      const btn = document.getElementById('btn-ir-5star-sample');
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> 生成 5** 示範中...`;
+
+      try {
+        const text = await callGeminiAPI(
+          `Write an authentic Level 5** HKDSE Paper 4 Individual Response (~130 words, 55 seconds spoken) for: ${q}. Include Hong Kong context and natural signposting.`,
+          'You are a top HKDSE Level 5** candidate.'
+        );
+        document.getElementById('ir-model-plain').textContent = text;
+        document.getElementById('ir-model-html').innerHTML = `<p>${text}</p>`;
+        document.getElementById('ir-model-card').classList.remove('hidden');
+      } catch (e) {
+        const sample = `Personally, I firmly believe that while artificial intelligence is a transformative educational tool, it will augment rather than replace human teachers. First and foremost, true education goes far beyond delivering model answers; it requires emotional empathy. In Hong Kong’s high-pressure DSE environment, stressed students rely on teachers for encouragement and personalized mentorship that an algorithm simply cannot replicate. Furthermore, teachers play an indispensable role in fostering critical thinking and moral values through lively classroom dialogue. While AI can efficiently grade grammar or generate practice drills, human educators inspire curiosity and ethical judgment. All in all, striking a pragmatic balance between smart technology and human warmth is the true future of learning.`;
+        document.getElementById('ir-model-plain').textContent = sample;
+        document.getElementById('ir-model-html').innerHTML = `
+          <p class="leading-relaxed">
+            <span class="text-champagne-400 font-bold">[Stance]</span> Personally, I firmly believe that while artificial intelligence is a transformative educational tool, it will <span class="underline decoration-champagne-400">augment rather than replace</span> human teachers.
+            <span class="text-emerald-400 font-bold">[Point 1 + HK Context]</span> First and foremost, true education goes far beyond delivering model answers; it requires <span class="underline decoration-emerald-400">emotional empathy</span>. In Hong Kong’s high-pressure DSE environment, stressed students rely on teachers for encouragement and personalized mentorship.
+            <span class="text-indigo-400 font-bold">[Point 2]</span> Furthermore, teachers play an <span class="underline decoration-indigo-400">indispensable role in fostering critical thinking</span> and moral values.
+            <span class="text-purple-400 font-bold">[Wrap-up]</span> All in all, <span class="underline decoration-purple-400">striking a pragmatic balance</span> between smart technology and human warmth is the true future of learning.
+          </p>`;
+        document.getElementById('ir-model-card').classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-crown mr-1"></i> 生成 5** 滿分示範回答`;
+      }
+    }
+
+    function submitIRToGrader() {
+      stopIRSession();
+      const txt = document.getElementById('ir-transcript-textarea').value.trim();
+      if (!txt) {
+        showToast('請先錄音轉錄或輸入你的個人短講內容！', 'warning');
+        return;
+      }
+      document.getElementById('grader-part-select').value = 'Individual Response (Part B)';
+      document.getElementById('grader-topic-input').value = document.getElementById('ir-prompt-text').textContent;
+      document.getElementById('grader-transcript-input').value = txt;
+      switchTab('grader');
+      evaluateWithRubric();
+    }
+
+    /* =========================================================================
+       11. HKEAA OFFICIAL RUBRIC GRADER
+    ========================================================================= */
+    async function evaluateWithRubric() {
+      const part = document.getElementById('grader-part-select').value;
+      const topic = document.getElementById('grader-topic-input').value.trim();
+      const transcript = document.getElementById('grader-transcript-input').value.trim();
+
+      if (!transcript) {
+        showToast('請先輸入或導入發言文本！', 'warning');
+        return;
+      }
+
+      const btn = document.getElementById('btn-evaluate-rubric');
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> 考評局大綱評分中...`;
+
+      let resultData = null;
+
+      try {
+        const schema = {
+          type: 'OBJECT',
+          properties: {
+            s0: { type: 'INTEGER' },
+            s1: { type: 'INTEGER' },
+            s2: { type: 'INTEGER' },
+            s3: { type: 'INTEGER' },
+            summary: { type: 'STRING' },
+            domains: {
+              type: 'ARRAY',
+              items: {
+                type: 'OBJECT',
+                properties: {
+                  title: { type: 'STRING' },
+                  comment: { type: 'STRING' }
+                },
+                required: ['title', 'comment']
+              }
+            },
+            upgrades: {
+              type: 'ARRAY',
+              items: {
+                type: 'OBJECT',
+                properties: {
+                  original: { type: 'STRING' },
+                  upgraded: { type: 'STRING' },
+                  note: { type: 'STRING' }
+                },
+                required: ['original', 'upgraded', 'note']
+              }
+            }
+          },
+          required: ['s0', 's1', 's2', 's3', 'summary', 'domains', 'upgrades']
+        };
+        resultData = await callGeminiAPI(
+          `Evaluate this HKDSE Paper 4 (${part}) response on "${topic}" using HKEAA 0-7 descriptors per domain:\n${transcript}`,
+          'You are a senior HKEAA HKDSE Paper 4 Oral Examiner. Provide Traditional Chinese + English feedback.',
+          schema
+        );
+      } catch (e) {
+        // Intelligent Local Heuristic Rubric Analyzer Fallback
+        const words = transcript.split(/\s+/).length;
+        const hasSignpost = /first|second|building on|however|personally|in conclusion|all in all|for example|for instance/i.test(transcript);
+        const hasAdvVocab = /balance|empathy|critical|sustainable|pragmatic|perspective|challenge|opportunity|beneficial/i.test(transcript);
+        const base = words >= 95 ? 5 : words >= 50 ? 4 : 3;
+        const s0 = Math.min(7, base + (hasSignpost ? 1 : 0));
+        const s1 = Math.min(7, base + (hasSignpost ? 1 : 0));
+        const s2 = Math.min(7, base + (hasAdvVocab ? 1 : 0));
+        const s3 = Math.min(7, base + (words >= 80 ? 1 : 0));
+
+        resultData = {
+          s0, s1, s2, s3,
+          summary: `本次表現字數約 ${words} 詞，整體結構${hasSignpost ? '具備清晰路標連接詞' : '可加強過渡句型'}。${state.apiKey ? '' : '（提示：在右上角設定填入 Gemini API Key 可解鎖逐句深度 AI 考官診斷）'}`,
+          domains: [
+            { title: '1. Pronunciation & Delivery (發音及表達)', comment: `語流節奏連貫度評為 ${s0}/7 分。建議在關鍵論點前略作停頓並加重重音（如 crucially, fundamentally），提升演說感染力。` },
+            { title: '2. Communication Strategies (溝通策略)', comment: `互動與路標運用評為 ${s1}/7 分。${hasSignpost ? '善用轉折與承接詞引導聽者。' : '建議多加入 "Building on that point..." 或 "From another angle..." 增強互動感。'}` },
+            { title: '3. Vocabulary & Language Patterns (詞彙及句式)', comment: `詞彙多樣性評為 ${s2}/7 分。嘗試以精準動詞搭配（如 foster critical thinking, curb over-reliance）取代重複的基础形容詞。` },
+            { title: '4. Ideas & Organization (意念及組織)', comment: `論點深度與組織評為 ${s3}/7 分。建議每個論點均緊扣一個具體香港校園或社會生活實例。` }
+          ],
+          upgrades: [
+            { original: 'I think this is good for students.', upgraded: 'I firmly believe this initiative yields substantial long-term benefits for senior secondary students.', note: '以 firmly believe 與 yields substantial benefits 提升學術語氣。' },
+            { original: 'There are good sides and bad sides.', upgraded: 'Admittedly, this policy is a double-edged sword that requires a pragmatic balance.', note: '避免背誦套語，改用 double-edged sword 與 pragmatic balance。' }
+          ]
+        };
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-gavel"></i> 執行考評局四大範疇評分`;
+      }
+
+      const total = resultData.s0 + resultData.s1 + resultData.s2 + resultData.s3;
+      const level = scoreToLevel(total);
+
+      document.getElementById('rep-level').textContent = level;
+      document.getElementById('rep-marks').textContent = `(${total} / 28 Marks)`;
+      document.getElementById('rep-summary').textContent = resultData.summary;
+      document.getElementById('rep-s0').textContent = `${resultData.s0}/7`;
+      document.getElementById('rep-s1').textContent = `${resultData.s1}/7`;
+      document.getElementById('rep-s2').textContent = `${resultData.s2}/7`;
+      document.getElementById('rep-s3').textContent = `${resultData.s3}/7`;
+
+      document.getElementById('rep-domains-list').innerHTML = resultData.domains.map(d => `
+        <div class="p-3.5 rounded-2xl bg-black/25 border border-white/10">
+          <div class="text-xs font-bold text-champagne-400">${d.title}</div>
+          <p class="text-xs opacity-85 mt-1 leading-relaxed">${d.comment}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('rep-upgrades-list').innerHTML = resultData.upgrades.map(u => `
+        <div class="p-3.5 rounded-2xl bg-black/25 border border-emerald-500/25 space-y-1">
+          <div class="text-xs opacity-55 line-through">“${u.original}”</div>
+          <div class="text-xs font-bold text-emerald-400">→ 5** 升格：“${u.upgraded}”</div>
+          <div class="text-[11px] opacity-75">${u.note}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('grader-output-section').classList.remove('hidden');
+
+      // Update state & history
+      if (part.includes('Group')) state.giSessions++;
+      else state.irDrills++;
+
+      state.domainScores = [
+        (state.domainScores[0] + resultData.s0) / 2,
+        (state.domainScores[1] + resultData.s1) / 2,
+        (state.domainScores[2] + resultData.s2) / 2,
+        (state.domainScores[3] + resultData.s3) / 2
+      ];
+
+      state.history.unshift({
+        date: new Date().toLocaleDateString('zh-HK', { month: 'numeric', day: 'numeric' }),
+        part: part.includes('Group') ? 'GI 10+8' : 'IR 1-Min',
+        topic: topic.slice(0, 36),
+        level,
+        score: `${total}/28`
+      });
+      saveAppState();
+      showToast(`評分完成！預測等級：${level} (${total}/28)`, 'success');
+    }
+
+    /* =========================================================================
+       12. VOCABULARY VAULT & 3D FLASHCARDS
+    ========================================================================= */
+    let fcIdx = 0;
+
+    function switchVocabTab(tab) {
+      ['formulas', 'collocations', 'flashcards'].forEach(t => {
+        document.getElementById(`vocab-panel-${t}`).classList.add('hidden');
+        document.getElementById(`vbtn-${t}`).className = t === tab
+          ? 'v-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-champagne-400 text-obsidian-950'
+          : 'v-tab-btn px-4 py-2 rounded-xl text-xs font-semibold glass-card opacity-80';
+      });
+      document.getElementById(`vocab-panel-${tab}`).classList.remove('hidden');
+    }
+
+    function renderVocabVault() {
+      document.getElementById('vocab-panel-formulas').innerHTML = FORMULAS_DATA.map(cat => `
+        <div class="glass-card rounded-3xl p-5 space-y-3">
+          <h3 class="text-sm font-bold text-champagne-400 border-b border-champagne-400/20 pb-2">${cat.title}</h3>
+          <div class="space-y-2.5">
+            ${cat.items.map(it => `
+              <div class="p-3 rounded-2xl bg-black/25 border border-white/10 space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-xs font-bold leading-snug">“${it.en}”</span>
+                  <button onclick="speakText(\`${it.en}\`)" class="text-champagne-400 hover:brightness-125 shrink-0"><i class="fa-solid fa-volume-high text-xs"></i></button>
+                </div>
+                <div class="text-[11px] opacity-65">${it.cn}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('vocab-panel-collocations').innerHTML = COLLOCATIONS_DATA.map(c => `
+        <div class="glass-card rounded-3xl p-5 flex flex-col justify-between space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-champagne-400 uppercase">${c.theme}</span>
+            <div class="flex items-center gap-2">
+              <button onclick="speakText('${c.en}')" class="text-xs opacity-70 hover:opacity-100"><i class="fa-solid fa-volume-high"></i></button>
+              <button onclick="saveToUserVocab('${c.en}', '${c.cn}', \`${c.ex}\`)" class="px-2.5 py-1 rounded-lg bg-champagne-400/20 text-champagne-400 text-[11px] font-bold hover:bg-champagne-400/30">
+                <i class="fa-solid fa-bookmark mr-1"></i> 收藏
+              </button>
+            </div>
+          </div>
+          <div class="font-display text-lg font-bold">${c.en} <span class="font-sans text-xs font-normal opacity-75">(${c.cn})</span></div>
+          <p class="text-xs italic opacity-80 bg-black/25 p-2.5 rounded-xl">“${c.ex}”</p>
+        </div>
+      `).join('');
+
+      renderUserVocabList();
+    }
+
+    function saveToUserVocab(en, cn, ex) {
+      if (state.savedVocab.some(v => v.en.toLowerCase() === en.toLowerCase())) {
+        showToast('此詞彙已在你的專屬詞庫中！', 'info');
+        return;
+      }
+      state.savedVocab.unshift({ en, cn, ex });
+      saveAppState();
+      renderUserVocabList();
+      showToast(`已收藏 "${en}" 至 2028 專屬詞庫！`, 'success');
+    }
+
+    function addUserVocab() {
+      const en = document.getElementById('new-vocab-en').value.trim();
+      const cn = document.getElementById('new-vocab-cn').value.trim();
+      const ex = document.getElementById('new-vocab-ex').value.trim();
+      if (!en || !cn) {
+        showToast('請輸入英文詞彙與中文釋義！', 'warning');
+        return;
+      }
+      state.savedVocab.unshift({ en, cn, ex: ex || 'HKDSE Paper 4 5** expression.' });
+      document.getElementById('new-vocab-en').value = '';
+      document.getElementById('new-vocab-cn').value = '';
+      document.getElementById('new-vocab-ex').value = '';
+      saveAppState();
+      renderUserVocabList();
+      showToast('已新增至生詞本！', 'success');
+    }
+
+    function deleteUserVocab(i) {
+      state.savedVocab.splice(i, 1);
+      if (fcIdx >= state.savedVocab.length) fcIdx = 0;
+      saveAppState();
+      renderUserVocabList();
+    }
+
+    function renderUserVocabList() {
+      const list = document.getElementById('user-vocab-list');
+      if (state.savedVocab.length === 0) {
+        list.innerHTML = `<div class="text-xs opacity-50 py-6 text-center">生詞本暫無詞彙，請從上方新增或由主題搭配頁收藏。</div>`;
+      } else {
+        list.innerHTML = state.savedVocab.map((v, idx) => `
+          <div class="py-3 flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs sm:text-sm font-bold">${v.en} <span class="text-xs font-normal text-champagne-400 ml-1">${v.cn}</span></div>
+              <div class="text-[11px] opacity-65 italic mt-0.5">${v.ex}</div>
+            </div>
+            <button onclick="deleteUserVocab(${idx})" class="opacity-50 hover:opacity-100 hover:text-rose-400 text-xs p-1"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        `).join('');
+      }
+      updateFlashcardDisplay();
+    }
+
+    function updateFlashcardDisplay() {
+      const deck = state.savedVocab.length > 0
+        ? state.savedVocab
+        : [{ en: 'double-edged sword', cn: '雙刃劍', ex: 'AI is a double-edged sword in education.' }];
+      const card = deck[fcIdx % deck.length];
+      document.getElementById('fc-index-label').textContent = `${(fcIdx % deck.length) + 1} / ${deck.length}`;
+      document.getElementById('fc-front-en').textContent = card.en;
+      document.getElementById('fc-back-cn').textContent = card.cn;
+      document.getElementById('fc-back-ex').textContent = `“${card.ex}”`;
+      document.getElementById('fc-inner').classList.remove('rotate-y-180');
+    }
+
+    function stepFlashcard(delta) {
+      const len = Math.max(1, state.savedVocab.length);
+      fcIdx = (fcIdx + delta + len) % len;
+      updateFlashcardDisplay();
+    }
+
+    /* =========================================================================
+       13. BOOTSTRAP APPLICATION
+    ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadAppState();
+      applyTheme();
+      refreshAllMetrics();
+      update2028Countdown();
+      setInterval(update2028Countdown, 1000);
+      renderPaperGrid();
+      syncPaperToWorkspace(HKEAA_PAPERS[0]);
+      renderVocabVault();
+    });
+  </script>
+</body>
+</html>
